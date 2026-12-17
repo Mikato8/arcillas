@@ -1005,3 +1005,15 @@ body.tiene-cta-movil .boton-flotante-wa { bottom: 86px; }
 @media (max-width: 900px) {
   .registro-proveedor { grid-template-columns: 1fr; gap: 1.2rem; }
 }
+
+/* ── Datos para aportaciones voluntarias (SPEI) ──────────────────────── */
+.datos-apoyo { background: linear-gradient(180deg, #fffdf9 0%, #f7f3ea 100%); border-color: var(--linea-fuerte); }
+.datos-apoyo__lista { display: grid; gap: .6rem; margin: 1rem 0 0; }
+.datos-apoyo__fila { display: flex; flex-wrap: wrap; gap: .15rem 1rem; justify-content: space-between; align-items: baseline; padding: .6rem 0; border-bottom: 1px dashed var(--linea); }
+.datos-apoyo__fila:last-child { border-bottom: 0; }
+.datos-apoyo__fila dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 650; }
+.datos-apoyo__fila dd { margin: 0; font-weight: 600; }
+.datos-apoyo__clabe { font-family: var(--mono); font-size: 1.12rem; letter-spacing: .04em; word-break: break-all; }
+@media (max-width: 560px) {
+  .datos-apoyo__clabe { font-size: 1rem; }
+}
