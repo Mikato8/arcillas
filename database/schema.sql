@@ -211,11 +211,141 @@ CREATE TABLE IF NOT EXISTS material_docs (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ─────────────────────────────────────────────────────────────────────
+-- Marketplace: cuentas autoservicio de proveedores/minas
+-- Una empresa (suppliers) puede tener varias cuentas de acceso.
+-- ─────────────────────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS supplier_accounts (
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  supplier_id     INT UNSIGNED NOT NULL,
+  nombre          VARCHAR(160) NOT NULL,
+  email           VARCHAR(190) NOT NULL,
+  password_hash   VARCHAR(255) NOT NULL,
+  cargo           VARCHAR(120) NULL,
+  telefono        VARCHAR(40) NULL,
+  whatsapp        VARCHAR(40) NULL,
+  activo          TINYINT(1) NOT NULL DEFAULT 1,
+  ultimo_acceso   DATETIME NULL,
+  creado_en       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_supplier_accounts_email (email),
+  KEY idx_sa_supplier (supplier_id, activo),
+  CONSTRAINT fk_sa_supplier FOREIGN KEY (supplier_id) REFERENCES suppliers (id) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ─────────────────────────────────────────────────────────────────────
+-- Planes de publicación (visibilidad de anuncios)
+-- ─────────────────────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS ad_plans (
+  id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  slug             VARCHAR(80) NOT NULL,
+  nombre           VARCHAR(120) NOT NULL,
+  descripcion      TEXT NULL,
+  precio           DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  moneda           CHAR(3) NOT NULL DEFAULT 'MXN',
+  duracion_dias    SMALLINT UNSIGNED NOT NULL DEFAULT 30,
+  max_anuncios     SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  max_destacados   SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  prioridad        TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  mostrar_whatsapp TINYINT(1) NOT NULL DEFAULT 0,
+  incluye          TEXT NULL,
+  orden            SMALLINT NOT NULL DEFAULT 0,
+  activo           TINYINT(1) NOT NULL DEFAULT 1,
+  es_demo          TINYINT(1) NOT NULL DEFAULT 0,
+  creado_en        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_ad_plans_slug (slug),
+  KEY idx_ad_plans_activo (activo, orden)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ─────────────────────────────────────────────────────────────────────
+-- Suscripciones: solicitud → pago fuera de línea → activación por admin
+-- ─────────────────────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS ad_subscriptions (
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  supplier_id     INT UNSIGNED NOT NULL,
+  account_id      INT UNSIGNED NULL,
+  plan_id         INT UNSIGNED NOT NULL,
+  estado          ENUM('solicitada','pendiente_pago','activa','vencida','cancelada') NOT NULL DEFAULT 'solicitada',
+  precio          DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  moneda          CHAR(3) NOT NULL DEFAULT 'MXN',
+  metodo_pago     ENUM('transferencia','deposito','efectivo','otro') NOT NULL DEFAULT 'transferencia',
+  referencia_pago VARCHAR(120) NULL,
+  notas           TEXT NULL,
+  origen          VARCHAR(40) NOT NULL DEFAULT 'portal',
+  inicia_en       DATETIME NULL,
+  vence_en        DATETIME NULL,
+  creado_en       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_as_supplier (supplier_id, estado),
+  KEY idx_as_estado (estado, creado_en),
+  CONSTRAINT fk_as_supplier FOREIGN KEY (supplier_id) REFERENCES suppliers (id) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT fk_as_account FOREIGN KEY (account_id) REFERENCES supplier_accounts (id) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT fk_as_plan FOREIGN KEY (plan_id) REFERENCES ad_plans (id) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ─────────────────────────────────────────────────────────────────────
+-- Anuncios: ofertas de minas/proveedores y requerimientos de compradores
+-- ─────────────────────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS advertisements (
+  id                INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  supplier_id       INT UNSIGNED NOT NULL,
+  account_id        INT UNSIGNED NULL,
+  plan_id           INT UNSIGNED NULL,
+  tipo              ENUM('oferta','requerimiento') NOT NULL DEFAULT 'oferta',
+  titulo            VARCHAR(180) NOT NULL,
+  slug              VARCHAR(190) NOT NULL,
+  resumen           VARCHAR(320) NOT NULL DEFAULT '',
+  descripcion       TEXT NULL,
+  categoria_id      INT UNSIGNED NULL,
+  material_id       INT UNSIGNED NULL,
+  material_texto    VARCHAR(120) NULL,
+  cantidad          VARCHAR(80) NULL,
+  unidad            VARCHAR(30) NULL,
+  precio            DECIMAL(12,2) NULL,
+  moneda            CHAR(3) NOT NULL DEFAULT 'MXN',
+  incoterm          VARCHAR(60) NULL,
+  disponibilidad    ENUM('inmediata','programada','bajo_pedido','agotado') NOT NULL DEFAULT 'inmediata',
+  estado_ubicacion  VARCHAR(80) NULL,
+  ciudad            VARCHAR(80) NULL,
+  imagen            VARCHAR(255) NULL,
+  mostrar_whatsapp  TINYINT(1) NOT NULL DEFAULT 0,
+  contacto_nombre   VARCHAR(160) NULL,
+  contacto_email    VARCHAR(190) NULL,
+  contacto_telefono VARCHAR(40) NULL,
+  estado            ENUM('borrador','pendiente','publicado','rechazado','pausado','vencido') NOT NULL DEFAULT 'pendiente',
+  destacado         TINYINT(1) NOT NULL DEFAULT 0,
+  motivo_rechazo    VARCHAR(255) NULL,
+  fuente            VARCHAR(120) NULL,
+  vistas            INT UNSIGNED NOT NULL DEFAULT 0,
+  clics_contacto    INT UNSIGNED NOT NULL DEFAULT 0,
+  es_demo           TINYINT(1) NOT NULL DEFAULT 0,
+  publicado_en      DATETIME NULL,
+  expira_en         DATETIME NULL,
+  creado_en         DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_advertisements_slug (slug),
+  KEY idx_ads_estado_fecha (estado, publicado_en),
+  KEY idx_ads_categoria (categoria_id, estado),
+  KEY idx_ads_supplier (supplier_id, estado),
+  KEY idx_ads_destacado (destacado, estado, expira_en),
+  KEY idx_ads_tipo (tipo, estado),
+  CONSTRAINT fk_ads_supplier FOREIGN KEY (supplier_id) REFERENCES suppliers (id) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT fk_ads_account FOREIGN KEY (account_id) REFERENCES supplier_accounts (id) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT fk_ads_plan FOREIGN KEY (plan_id) REFERENCES ad_plans (id) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT fk_ads_categoria FOREIGN KEY (categoria_id) REFERENCES categories (id) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT fk_ads_material FOREIGN KEY (material_id) REFERENCES materials (id) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ─────────────────────────────────────────────────────────────────────
 -- Leads: cotizaciones, muestras, contacto y ofertas de proveedores
 -- ─────────────────────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS leads (
   id                BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  tipo              ENUM('cotizacion','muestra','contacto','proveedor','calculadora') NOT NULL DEFAULT 'contacto',
+  tipo              ENUM('cotizacion','muestra','contacto','proveedor','calculadora','anuncio') NOT NULL DEFAULT 'contacto',
   nombre            VARCHAR(160) NOT NULL,
   empresa           VARCHAR(190) NULL,
   cargo             VARCHAR(120) NULL,
@@ -224,6 +354,8 @@ CREATE TABLE IF NOT EXISTS leads (
   whatsapp          VARCHAR(40) NULL,
   material_id       INT UNSIGNED NULL,
   material_texto    VARCHAR(190) NULL,
+  advertisement_id  INT UNSIGNED NULL,
+  supplier_id       INT UNSIGNED NULL,
   volumen           VARCHAR(80) NULL,
   unidad            VARCHAR(30) NULL,
   destino           VARCHAR(160) NULL,
@@ -244,7 +376,11 @@ CREATE TABLE IF NOT EXISTS leads (
   KEY idx_leads_tipo_fecha (tipo, creado_en),
   KEY idx_leads_email (email),
   KEY idx_leads_material (material_id),
+  KEY idx_leads_advertisement (advertisement_id),
+  KEY idx_leads_supplier (supplier_id),
   CONSTRAINT fk_leads_material FOREIGN KEY (material_id) REFERENCES materials (id) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT fk_leads_advertisement FOREIGN KEY (advertisement_id) REFERENCES advertisements (id) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT fk_leads_supplier FOREIGN KEY (supplier_id) REFERENCES suppliers (id) ON DELETE SET NULL ON UPDATE CASCADE,
   CONSTRAINT fk_leads_user FOREIGN KEY (atendido_por) REFERENCES users (id) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

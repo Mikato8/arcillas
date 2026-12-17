@@ -35,6 +35,7 @@ final class Settings
         'iva_pct'            => '16',
         'respuesta_horas'    => '24',
         'mail_to'            => 'contacto@arcillas.mx',
+        'marketplace_gratis' => '1',
         'version'            => '1.0.0',
     ];
 

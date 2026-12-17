@@ -55,6 +55,39 @@ final class PageController extends Controller
         ]);
     }
 
+    public function anunciate(): void
+    {
+        $this->view('pages/anunciate', [
+            'titulo' => 'Anúnciate',
+            'planes' => \App\Models\Plan::todos(),
+            'modoGratis' => marketplace_gratis(),
+            'meta'   => [
+                'titulo'      => 'Publica gratis tus minerales · Arcillas MX',
+                'descripcion' => 'Publica gratis las ofertas de tu mina o planta durante el lanzamiento, recibe solicitudes de compradores industriales y administra todo desde tu portal.',
+                'canonical'   => canonical('/anunciate'),
+            ],
+        ]);
+    }
+
+    /** Apoyo voluntario y patrocinios del proyecto. */
+    public function apoyar(): void
+    {
+        $this->view('pages/apoyar', [
+            'titulo' => 'Apoyar el proyecto',
+            'meta'   => [
+                'titulo'      => 'Apoyar el proyecto · Arcillas MX',
+                'descripcion' => 'El directorio es gratuito durante el lanzamiento. Comparte, recomienda o haz una aportación voluntaria o patrocinio para mantenerlo vivo.',
+                'canonical'   => canonical('/apoyar'),
+            ],
+        ]);
+    }
+
+    /** Atajo de campaña: lleva directo al registro de proveedor en modo publicación. */
+    public function publicar(): void
+    {
+        Response::redirect('/proveedor/registro?bienvenida=1', 302);
+    }
+
     public function buscar(): void
     {
         $q = trim((string) ($_GET['q'] ?? ''));
@@ -69,6 +102,7 @@ final class PageController extends Controller
         echo "User-agent: *\n";
         echo "Allow: /\n";
         echo "Disallow: /admin\n";
+        echo "Disallow: /proveedor\n";
         echo "Disallow: /storage\n";
         echo "Disallow: /api/\n";
         echo "Disallow: /gracias\n";

@@ -7,11 +7,11 @@ $msg = static fn (string $k): string => isset($errores[$k]) ? '<span class="mens
 <div class="contenedor">
   <nav class="migajas" aria-label="Ruta"><a href="<?= url('/') ?>">Inicio</a><span class="sep">/</span><span>Soy comprador</span></nav>
 </div>
-<section class="seccion seccion--ajustada" style="padding-top:.8rem">
+<section class="seccion seccion--ajustada" id="registro-comprador" style="padding-top:.8rem">
   <div class="contenedor">
     <div class="grid grid--2" style="gap:2.4rem;align-items:start">
       <div>
-        <span class="eyebrow">Requerimiento de compra</span>
+        <span class="eyebrow">Registro de comprador</span>
         <h1 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:.6rem">Soy comprador</h1>
         <p style="max-width:56ch">Dinos qué mineral necesitas, en qué volumen y para qué aplicación. Validamos la factibilidad con la red de proveedores y te respondemos con alternativas, muestras y precio de referencia.</p>
         <div class="grid grid--2" style="margin-top:1.6rem">
@@ -23,49 +23,26 @@ $msg = static fn (string $k): string => isset($errores[$k]) ? '<span class="mens
         <div class="aviso-info" style="margin-top:1.4rem"><?= icon('shield') ?> Tu información se usa solo para atender el requerimiento. No compartimos tu identidad con proveedores sin tu autorización.</div>
       </div>
 
-      <form class="formulario tarjeta" style="padding:1.6rem" method="post" action="<?= url('/soy-comprador') ?>">
-        <?= csrf_field() ?>
-        <div class="honeypot"><label>Sitio web<input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
-        <h2 style="font-size:1.05rem;margin:0">Datos de contacto</h2>
-        <div class="fila-campos">
-          <div class="campo<?= $err('nombre') ?>"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" type="text" value="<?= $val('nombre') ?>" required><?= $msg('nombre') ?></div>
-          <div class="campo<?= $err('empresa') ?>"><label for="empresa">Empresa *</label><input id="empresa" name="empresa" type="text" value="<?= $val('empresa') ?>" required><?= $msg('empresa') ?></div>
-          <div class="campo"><label for="cargo">Cargo</label><input id="cargo" name="cargo" type="text" value="<?= $val('cargo') ?>"></div>
-          <div class="campo<?= $err('email') ?>"><label for="email">Correo *</label><input id="email" name="email" type="email" value="<?= $val('email') ?>" required><?= $msg('email') ?></div>
-          <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" value="<?= $val('telefono') ?>"></div>
-          <div class="campo"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" value="<?= $val('whatsapp') ?>"></div>
-        </div>
-
-        <h2 style="font-size:1.05rem;margin:.6rem 0 0">Requerimiento</h2>
-        <div class="campo<?= $err('material_texto') ?>">
-          <label for="material_texto">Mineral o material *</label>
-          <input id="material_texto" name="material_texto" type="text" value="<?= $val('material_texto', $material['nombre'] ?? '') ?>" placeholder="Ej. caolín cerámico Al₂O₃ ≥ 36 %, bentonita sódica" required>
-          <?= $msg('material_texto') ?>
-        </div>
-        <div class="fila-campos">
-          <div class="campo<?= $err('volumen') ?>"><label for="volumen">Volumen estimado *</label><input id="volumen" name="volumen" type="text" value="<?= $val('volumen') ?>" placeholder="Ej. 50 t/mes" required><?= $msg('volumen') ?></div>
-          <div class="campo"><label for="unidad">Unidad</label>
-            <select id="unidad" name="unidad"><?php foreach (['tonelada', 'kg', 'saco', 'big bag', 'contenedor'] as $u): ?><option value="<?= $u ?>" <?= ($old['unidad'] ?? '') === $u ? 'selected' : '' ?>><?= ucfirst($u) ?></option><?php endforeach; ?></select>
+      <?php if (!empty($registroEnviado)): ?>
+        <div class="tarjeta registro-exito">
+          <div class="registro-exito__icono"><?= icon('check') ?></div>
+          <h2 style="margin:.2rem 0 .4rem">Recibimos tu requerimiento</h2>
+          <p>Un especialista revisará tu solicitud y te contactará en menos de 24 horas hábiles con alternativas de proveedores, muestras y precio de referencia.</p>
+          <div class="fila" style="justify-content:center">
+            <a class="boton boton--primario" href="<?= url('/materiales') ?>">Explorar materiales</a>
+            <a class="boton boton--contorno" href="<?= e(whatsapp_url('Hola, acabo de enviar un requerimiento de compra desde arcillas.mx.')) ?>" target="_blank" rel="noopener"><?= icon('whatsapp') ?> WhatsApp</a>
           </div>
-          <div class="campo"><label for="destino">Destino / planta</label><input id="destino" name="destino" type="text" value="<?= $val('destino') ?>"></div>
-          <div class="campo"><label for="frecuencia">Frecuencia</label>
-            <select id="frecuencia" name="frecuencia"><?php foreach (['Única', 'Mensual', 'Trimestral', 'Semestral', 'Anual', 'Por definir'] as $f): ?><option value="<?= $f ?>" <?= ($old['frecuencia'] ?? '') === $f ? 'selected' : '' ?>><?= $f ?></option><?php endforeach; ?></select>
-          </div>
+          <p class="texto-pequeno texto-muted" style="margin:.9rem 0 0"><a href="<?= url('/soy-comprador') ?>#registro-comprador">Enviar otro requerimiento</a></p>
         </div>
-        <div class="campo campo--completo">
-          <label for="especificaciones">Especificaciones</label>
-          <textarea id="especificaciones" name="especificaciones" rows="3" placeholder="Composición, granulometría, humedad, blancura, refractariedad, empaque…"><?= $val('especificaciones') ?></textarea>
-        </div>
-        <div class="campo campo--completo">
-          <label for="mensaje">Contexto del proceso</label>
-          <textarea id="mensaje" name="mensaje" rows="3" placeholder="Producto que fabricas, restricciones técnicas, fechas de entrega."><?= $val('mensaje') ?></textarea>
-        </div>
-        <div class="consentimiento">
-          <label class="check<?= $err('consentimiento') ?>"><input type="checkbox" name="consentimiento" value="1" <?= !empty($old['consentimiento']) ? 'checked' : '' ?> required><span>Acepto el <a href="<?= url('/aviso-de-privacidad') ?>" target="_blank" rel="noopener">aviso de privacidad</a>. *</span></label>
-          <?= $msg('consentimiento') ?>
-        </div>
-        <button class="boton boton--primario boton--lg" type="submit">Enviar requerimiento <?= icon('arrow-right') ?></button>
-      </form>
+      <?php else: ?>
+        <?php
+        $formAccion = url('/soy-comprador') . '#registro-comprador';
+        $formBoton = 'Enviar requerimiento';
+        $formId = 'form-soy-comprador';
+        $materialPrefill = (string) ($material['nombre'] ?? '');
+        require APP_BASE . '/app/Views/partials/comprador-form.php';
+        ?>
+      <?php endif; ?>
     </div>
   </div>
 </section>

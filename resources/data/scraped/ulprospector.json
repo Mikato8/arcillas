@@ -1,0 +1,2850 @@
+{
+  "fuente": "ulprospector",
+  "url_base": "https://www.ulprospector.com/es/la/PersonalCare",
+  "capturado_en": "2026-11-14T15:25:29-06:00",
+  "bloqueo": null,
+  "aviso": "Solo datos estructurales y factuales (categorías, nombres, identificadores y URLs). No se copian descripciones, documentos ni fichas completas. Uso de referencia para la arquitectura del directorio; revisar términos de uso antes de cualquier republicación.",
+  "industria": {
+    "slug": "PersonalCare",
+    "nombre": "Cuidado Personal y Cosméticos",
+    "url": "https://www.ulprospector.com/es/la/PersonalCare"
+  },
+  "categorias": [
+    {
+      "id": 2272,
+      "slug": "alfaolefinas",
+      "nombre": "Alfaolefinas",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/2272/Alfaolefinas/Product"
+    },
+    {
+      "id": 2283,
+      "slug": "aminoacidos",
+      "nombre": "Aminoácidos",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/2283/Aminocidos/Product"
+    },
+    {
+      "id": 2387,
+      "slug": "betainas",
+      "nombre": "Betaínas",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/2387/Betanas/Product"
+    },
+    {
+      "id": 2425,
+      "slug": "celulosa-eteres-de-celulosa",
+      "nombre": "Celulosa / Éteres de Celulosa",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/2425/Celulosa---teres-de-Celulosa/Product"
+    },
+    {
+      "id": 2791,
+      "slug": "acidos-grasos",
+      "nombre": "Ácidos Grasos",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/2791/cidos-Grasos/Product"
+    },
+    {
+      "id": 2796,
+      "slug": "alcoholes-grasos",
+      "nombre": "Alcoholes grasos",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/2796/Alcoholes-grasos/Product"
+    },
+    {
+      "id": 3072,
+      "slug": "lecitina",
+      "nombre": "Lecitina",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/3072/Lecitina/Product"
+    },
+    {
+      "id": 3244,
+      "slug": "fosfolipidos",
+      "nombre": "Fosfolípidos",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/3244/Fosfolpidos/Product"
+    },
+    {
+      "id": 3263,
+      "slug": "polimeros",
+      "nombre": "Polímeros",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/3263/Polmeros/Product"
+    },
+    {
+      "id": 3335,
+      "slug": "compuestos-cuaternarios",
+      "nombre": "Compuestos Cuaternarios",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/3335/Compuestos-Cuaternarios/Product"
+    },
+    {
+      "id": 3372,
+      "slug": "siliconas",
+      "nombre": "Siliconas",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/3372/Siliconas/Product"
+    },
+    {
+      "id": 3434,
+      "slug": "jabones",
+      "nombre": "Jabones",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/3434/Jabones/Product"
+    },
+    {
+      "id": 3696,
+      "slug": "compuestos-de-urea",
+      "nombre": "Compuestos de Urea",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/3696/Compuestos-de-Urea/Product"
+    },
+    {
+      "id": 3774,
+      "slug": "ceras",
+      "nombre": "Ceras",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/3774/Ceras/Product"
+    },
+    {
+      "id": 5662,
+      "slug": "proteinas",
+      "nombre": "Proteínas",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/5662/Protenas/Product"
+    },
+    {
+      "id": 5663,
+      "slug": "isetionatos-sales-y-esteres-del-acido-2-hidroxietansulfonico",
+      "nombre": "Isetionatos (Sales y Ésteres del Ácido 2-hidroxietansulfónico)",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/5663/Isetionatos-Sales-y-steres-del-cido-2-hidroxietansulfnico/Product"
+    },
+    {
+      "id": 5811,
+      "slug": "aminas",
+      "nombre": "Aminas",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/5811/Aminas/Product"
+    },
+    {
+      "id": 5998,
+      "slug": "extractos-botanicos",
+      "nombre": "Extractos Botánicos",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/5998/Extractos-Botnicos/Product"
+    },
+    {
+      "id": 7231,
+      "slug": "eteres-de-glucossa",
+      "nombre": "Éteres de Glucossa",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/7231/teres-de-Glucossa/Product"
+    },
+    {
+      "id": 7501,
+      "slug": "gomas",
+      "nombre": "Gomas",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/7501/Gomas/Product"
+    },
+    {
+      "id": 7602,
+      "slug": "minerales",
+      "nombre": "Minerales",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/7602/Minerales/Product"
+    },
+    {
+      "id": 9215,
+      "slug": "compuestos-a-base-de-fosforo",
+      "nombre": "Compuestos a base de Fósforo",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/9215/Compuestos-a-base-de-Fsforo/Product"
+    },
+    {
+      "id": 11081,
+      "slug": "productos-biologicos-animales",
+      "nombre": "Productos biológicos / animales",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/11081/Productos-biolgicos---animales/Product"
+    },
+    {
+      "id": 11905,
+      "slug": "aceites-naturales",
+      "nombre": "Aceites Naturales",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/11905/Aceites-Naturales/Product"
+    },
+    {
+      "id": 19465,
+      "slug": "acidos-carboxilicos-derivados",
+      "nombre": "Ácidos carboxílicos / Derivados",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/19465/cidos-carboxlicos---Derivados/Product"
+    },
+    {
+      "id": 25659,
+      "slug": "especializados-otros",
+      "nombre": "Especializados / Otros",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25659/Especializados---Otros/Product"
+    },
+    {
+      "id": 25660,
+      "slug": "amidas",
+      "nombre": "Amidas",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25660/Amidas/Product"
+    },
+    {
+      "id": 25661,
+      "slug": "alcoholes",
+      "nombre": "Alcoholes",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25661/Alcoholes/Product"
+    },
+    {
+      "id": 25663,
+      "slug": "aldehidos",
+      "nombre": "Aldehídos",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25663/Aldehdos/Product"
+    },
+    {
+      "id": 25664,
+      "slug": "sulfatos-de-alquilo",
+      "nombre": "Sulfatos de alquilo",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25664/Sulfatos-de-alquilo/Product"
+    },
+    {
+      "id": 25667,
+      "slug": "oxidos-de-amina",
+      "nombre": "Óxidos de amina",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25667/xidos-de-amina/Product"
+    },
+    {
+      "id": 25672,
+      "slug": "benzofenonas",
+      "nombre": "Benzofenonas",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25672/Benzofenonas/Product"
+    },
+    {
+      "id": 25673,
+      "slug": "polimeros-biologicos-derivados",
+      "nombre": "Polímeros biológicos / Derivados",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25673/Polmeros-biolgicos---Derivados/Product"
+    },
+    {
+      "id": 25674,
+      "slug": "productos-biotecnologicos",
+      "nombre": "Productos biotecnológicos",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25674/Productos-biotecnolgicos/Product"
+    },
+    {
+      "id": 25676,
+      "slug": "aditivos-de-color",
+      "nombre": "Aditivos de color",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25676/Aditivos-de-color/Product"
+    },
+    {
+      "id": 25677,
+      "slug": "elementos",
+      "nombre": "Elementos",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25677/Elementos/Product"
+    },
+    {
+      "id": 25678,
+      "slug": "aceites-esenciales-y-aguas",
+      "nombre": "Aceites esenciales y aguas",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25678/Aceites-esenciales-y-aguas/Product"
+    },
+    {
+      "id": 25679,
+      "slug": "esteres",
+      "nombre": "Ésteres",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25679/steres/Product"
+    },
+    {
+      "id": 25681,
+      "slug": "flavonoides",
+      "nombre": "Flavonoides",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25681/Flavonoides/Product"
+    },
+    {
+      "id": 25682,
+      "slug": "hongos-bacterias-y-derivados",
+      "nombre": "Hongos, bacterias y derivados",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25682/Hongos--bacterias-y-derivados/Product"
+    },
+    {
+      "id": 25683,
+      "slug": "compuestos-halogenados",
+      "nombre": "Compuestos halogenados",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25683/Compuestos-halogenados/Product"
+    },
+    {
+      "id": 25684,
+      "slug": "compuestos-de-imidazolina",
+      "nombre": "Compuestos de imidazolina",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25684/Compuestos-de-imidazolina/Product"
+    },
+    {
+      "id": 25687,
+      "slug": "cetonas",
+      "nombre": "Cetonas",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25687/Cetonas/Product"
+    },
+    {
+      "id": 25688,
+      "slug": "lanolina-derivados",
+      "nombre": "Lanolina / Derivados",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25688/Lanolina---Derivados/Product"
+    },
+    {
+      "id": 25689,
+      "slug": "sales-organicas",
+      "nombre": "Sales orgánicas",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25689/Sales-orgnicas/Product"
+    },
+    {
+      "id": 25692,
+      "slug": "derivados-de-paba",
+      "nombre": "Derivados de PABA",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25692/Derivados-de-PABA/Product"
+    },
+    {
+      "id": 25693,
+      "slug": "peptidos",
+      "nombre": "Péptidos",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25693/Pptidos/Product"
+    },
+    {
+      "id": 25694,
+      "slug": "fenoles",
+      "nombre": "Fenoles",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25694/Fenoles/Product"
+    },
+    {
+      "id": 25695,
+      "slug": "eteres-polimericos",
+      "nombre": "Éteres poliméricos",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25695/teres-polimricos/Product"
+    },
+    {
+      "id": 25696,
+      "slug": "polioles",
+      "nombre": "Polioles",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25696/Polioles/Product"
+    },
+    {
+      "id": 25697,
+      "slug": "sarcosinatos-y-derivados-de-sarcosina",
+      "nombre": "Sarcosinatos y derivados de sarcosina",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25697/Sarcosinatos-y-derivados-de-sarcosina/Product"
+    },
+    {
+      "id": 25698,
+      "slug": "derivados-de-sorbitan",
+      "nombre": "Derivados de sorbitán",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25698/Derivados-de-sorbitn/Product"
+    },
+    {
+      "id": 25699,
+      "slug": "esteroles",
+      "nombre": "Esteroles",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25699/Esteroles/Product"
+    },
+    {
+      "id": 25700,
+      "slug": "acidos-sulfonicos",
+      "nombre": "Ácidos sulfónicos",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25700/cidos-sulfnicos/Product"
+    },
+    {
+      "id": 25701,
+      "slug": "sulfosuccinatos-y-sulfosuccinamatos",
+      "nombre": "Sulfosuccinatos y sulfosuccinamatos",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25701/Sulfosuccinatos-y-sulfosuccinamatos/Product"
+    },
+    {
+      "id": 25702,
+      "slug": "esteres-de-acido-sulfurico",
+      "nombre": "Ésteres de ácido sulfúrico",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25702/steres-de-cido-sulfrico/Product"
+    },
+    {
+      "id": 25703,
+      "slug": "compuestos-de-azufre",
+      "nombre": "Compuestos de azufre",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25703/Compuestos-de-azufre/Product"
+    },
+    {
+      "id": 25704,
+      "slug": "derivados-de-cultivos-de-tejido",
+      "nombre": "Derivados de cultivos de tejido",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25704/Derivados-de-cultivos-de-tejido/Product"
+    },
+    {
+      "id": 25705,
+      "slug": "insaponificables",
+      "nombre": "Insaponificables",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/25705/Insaponificables/Product"
+    },
+    {
+      "id": 38138,
+      "slug": "cannabinoids",
+      "nombre": "Cannabinoids",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/38138/Cannabinoids/Product"
+    },
+    {
+      "id": 38338,
+      "slug": "nucleotides",
+      "nombre": "Nucleotides",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/38338/Nucleotides/Product"
+    },
+    {
+      "id": 38502,
+      "slug": "anhydrides",
+      "nombre": "Anhydrides",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/38502/Anhydrides/Product"
+    },
+    {
+      "id": 38503,
+      "slug": "protein-derivatives",
+      "nombre": "Protein Derivatives",
+      "url": "https://www.ulprospector.com/es/la/PersonalCare/Products/38503/Protein-Derivatives/Product"
+    }
+  ],
+  "materiales": [
+    {
+      "nombre": "SEPIMAX™ ZEN",
+      "inci": "Polyacrylate Crosspolymer-6",
+      "proveedor": "SEPPIC",
+      "proveedor_id": 2147,
+      "categorias": [
+        "Polmeros",
+        "Polymers",
+        "Thickeners Rheology Modifiers"
+      ],
+      "url_ficha": "https://www.ulprospector.com/es/la/PersonalCare/Detail/2147/121189/SEPIMAX-ZEN"
+    },
+    {
+      "nombre": "Plantaren® 2000 N UP",
+      "inci": "Decyl Glucoside",
+      "proveedor": "BASF Latin America",
+      "proveedor_id": 1960,
+      "categorias": [
+        "Celulosa teres de Celulosa",
+        "Glucose Ethers",
+        "Surfactants",
+        "teres de Glucossa"
+      ],
+      "url_ficha": "https://www.ulprospector.com/es/la/PersonalCare/Detail/1960/32687/Plantaren-2000-N-UP"
+    }
+  ],
+  "proveedores": [
+    {
+      "nombre": "Suzhou Greenway Biotech Co.,Ltd",
+      "resultados": 1598,
+      "proveedor_id": 134105,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/134105/Suzhou-Greenway-Biotech-Co-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Vigon",
+      "resultados": 1324,
+      "proveedor_id": 31182,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31182/Vigon/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "The Innovation Company®",
+      "resultados": 794,
+      "proveedor_id": 101025,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/101025/The-Innovation-Company/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Kobo Products, Inc.",
+      "resultados": 734,
+      "proveedor_id": 4729,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/4729/Kobo-Products--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Spec-Chem Industry Inc",
+      "resultados": 714,
+      "proveedor_id": 5737,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/5737/Spec-Chem-Industry-Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "3V Sigma USA Inc.",
+      "resultados": 80,
+      "proveedor_id": 132406,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/132406/3V-Sigma-USA-Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "A&PEP Inc.",
+      "resultados": 7,
+      "proveedor_id": 123977,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/123977/AandPEP-Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "AAK AB",
+      "resultados": 30,
+      "proveedor_id": 99037,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/99037/AAK-AB/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "AB Specialty Silicones",
+      "resultados": 43,
+      "proveedor_id": 29754,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/29754/AB-Specialty-Silicones/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "ABC NANOTECH CO., LTD.",
+      "resultados": 61,
+      "proveedor_id": 121879,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/121879/ABC-NANOTECH-CO--LTD/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Actera Ingredients",
+      "resultados": 33,
+      "proveedor_id": 141656,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/141656/Actera-Ingredients/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Active Micro Technologies LLC",
+      "resultados": 10,
+      "proveedor_id": 30343,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/30343/Active-Micro-Technologies-LLC/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Active Peptide Company",
+      "resultados": 44,
+      "proveedor_id": 125595,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/125595/Active-Peptide-Company/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Advanced Organic Materials",
+      "resultados": 9,
+      "proveedor_id": 31425,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31425/Advanced-Organic-Materials/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Advancion Sciences",
+      "resultados": 6,
+      "proveedor_id": 2007,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2007/Advancion-Sciences/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "AE Chemie",
+      "resultados": 93,
+      "proveedor_id": 118885,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/118885/AE-Chemie/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "AEKYUNG CHEMICAL CO.,LTD.",
+      "resultados": 72,
+      "proveedor_id": 114579,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/114579/AEKYUNG-CHEMICAL-CO-LTD/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "African Origin Oils",
+      "resultados": 1,
+      "proveedor_id": 102318,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/102318/African-Origin-Oils/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "AGC Chemicals Americas",
+      "resultados": 13,
+      "proveedor_id": 139086,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/139086/AGC-Chemicals-Americas/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "AGRANA",
+      "resultados": 39,
+      "proveedor_id": 31349,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31349/AGRANA/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "ÄIO",
+      "resultados": 3,
+      "proveedor_id": 140812,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140812/IO/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Ajinomoto Do Brasil",
+      "resultados": 26,
+      "proveedor_id": 1804,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/1804/Ajinomoto-Do-Brasil/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Alchemy Ingredients",
+      "resultados": 23,
+      "proveedor_id": 110772,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/110772/Alchemy-Ingredients/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "ALGAKTIV",
+      "resultados": 15,
+      "proveedor_id": 138066,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/138066/ALGAKTIV/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Alpha Bioactives",
+      "resultados": 43,
+      "proveedor_id": 99921,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/99921/Alpha-Bioactives/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "ALPHA QUÍMICA",
+      "resultados": 41,
+      "proveedor_id": 140604,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140604/ALPHA-QUMICA/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "ALULA PEREGRINA",
+      "resultados": 3,
+      "proveedor_id": 124970,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/124970/ALULA-PEREGRINA/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "ALZO International Inc.",
+      "resultados": 95,
+      "proveedor_id": 6490,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/6490/ALZO-International-Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "AMB Wellness",
+      "resultados": 25,
+      "proveedor_id": 119629,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/119629/AMB-Wellness/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "American Distilling Inc.",
+      "resultados": 6,
+      "proveedor_id": 109266,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/109266/American-Distilling-Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Amerilure, Inc.",
+      "resultados": 4,
+      "proveedor_id": 29555,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/29555/Amerilure--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Amtex",
+      "resultados": 1,
+      "proveedor_id": 113223,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/113223/Amtex/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Antarka",
+      "resultados": 1,
+      "proveedor_id": 141507,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/141507/Antarka/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Apoena Biotech",
+      "resultados": 4,
+      "proveedor_id": 129038,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/129038/Apoena-Biotech/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "AQiA Química Inovativa",
+      "resultados": 206,
+      "proveedor_id": 28521,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/28521/AQiA-Qumica-Inovativa/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Arkema Rheology & Specialty Additives",
+      "resultados": 6,
+      "proveedor_id": 33513,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33513/Arkema-Rheology-and-Specialty-Additives/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Arxada",
+      "resultados": 58,
+      "proveedor_id": 1986,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/1986/Arxada/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Asahi Kasei Corp. Bemberg Div.",
+      "resultados": 1,
+      "proveedor_id": 125059,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/125059/Asahi-Kasei-Corp-Bemberg-Div/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Assessa Indústria Comércio e Exportação Ltda",
+      "resultados": 53,
+      "proveedor_id": 33942,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33942/Assessa-Indstria-Comrcio-e-Exportao-Ltda/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Atina",
+      "resultados": 15,
+      "proveedor_id": 6833,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/6833/Atina/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Aurora Chemical CO., LTD.",
+      "resultados": 29,
+      "proveedor_id": 136373,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/136373/Aurora-Chemical-CO--LTD/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Avid Organics",
+      "resultados": 2,
+      "proveedor_id": 139811,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/139811/Avid-Organics/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "BASF Latin America",
+      "resultados": 399,
+      "proveedor_id": 1960,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/1960/BASF-Latin-America/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "BDI Enterprises, LLC",
+      "resultados": 1,
+      "proveedor_id": 105263,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/105263/BDI-Enterprises--LLC/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Beijing Brilliance Bio",
+      "resultados": 35,
+      "proveedor_id": 3665,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/3665/Beijing-Brilliance-Bio/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Beijing Entrepreneur Science &Trading Co., Ltd.",
+      "resultados": 16,
+      "proveedor_id": 31400,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31400/Beijing-Entrepreneur-Science-andTrading-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Berg + Schmidt GmbH & Co. KG",
+      "resultados": 56,
+      "proveedor_id": 31376,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31376/Berg--Schmidt-GmbH-and-Co-KG/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Berkem",
+      "resultados": 40,
+      "proveedor_id": 107920,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/107920/Berkem/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "BETTECH S/A",
+      "resultados": 25,
+      "proveedor_id": 125968,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/125968/BETTECH-S-A/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "BICOSOME SL",
+      "resultados": 11,
+      "proveedor_id": 117912,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/117912/BICOSOME-SL/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Bielus Ingredientes",
+      "resultados": 25,
+      "proveedor_id": 124084,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/124084/Bielus-Ingredientes/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "BIO VALLEY",
+      "resultados": 3,
+      "proveedor_id": 124506,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/124506/BIO-VALLEY/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Biocosmethic",
+      "resultados": 86,
+      "proveedor_id": 118068,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/118068/Biocosmethic/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Bioeutectics",
+      "resultados": 8,
+      "proveedor_id": 140232,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140232/Bioeutectics/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Biolichen",
+      "resultados": 1,
+      "proveedor_id": 136731,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/136731/Biolichen/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "BIOLIE",
+      "resultados": 27,
+      "proveedor_id": 124755,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/124755/BIOLIE/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "BioReNuva",
+      "resultados": 3,
+      "proveedor_id": 135242,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/135242/BioReNuva/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Biosil Technologies, Inc.",
+      "resultados": 89,
+      "proveedor_id": 33878,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33878/Biosil-Technologies--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Biosyntia",
+      "resultados": 2,
+      "proveedor_id": 134284,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/134284/Biosyntia/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "BIOWEG",
+      "resultados": 7,
+      "proveedor_id": 139756,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/139756/BIOWEG/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "bitop",
+      "resultados": 3,
+      "proveedor_id": 33182,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33182/bitop/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "BKB Chemicals",
+      "resultados": 1,
+      "proveedor_id": 139572,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/139572/BKB-Chemicals/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Bloomage Biotechnology Corp., Ltd.",
+      "resultados": 50,
+      "proveedor_id": 2174,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2174/Bloomage-Biotechnology-Corp--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Blue Sun International",
+      "resultados": 189,
+      "proveedor_id": 102678,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/102678/Blue-Sun-International/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Bluestar Silicones",
+      "resultados": 67,
+      "proveedor_id": 5390,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/5390/Bluestar-Silicones/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Boai NKY Pharmaceuticals Ltd.",
+      "resultados": 91,
+      "proveedor_id": 3986,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/3986/Boai-NKY-Pharmaceuticals-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Botanic Innovations",
+      "resultados": 52,
+      "proveedor_id": 117816,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/117816/Botanic-Innovations/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "BRB International BV",
+      "resultados": 58,
+      "proveedor_id": 20013,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/20013/BRB-International-BV/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Browne Bioactives",
+      "resultados": 3,
+      "proveedor_id": 140316,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140316/Browne-Bioactives/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "BST Inc.",
+      "resultados": 26,
+      "proveedor_id": 113860,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/113860/BST-Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "CABB GmbH",
+      "resultados": 1,
+      "proveedor_id": 138027,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/138027/CABB-GmbH/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Cargill Agricola S/A",
+      "resultados": 1,
+      "proveedor_id": 30797,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/30797/Cargill-Agricola-S-A/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Cargill Beauty",
+      "resultados": 35,
+      "proveedor_id": 117839,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/117839/Cargill-Beauty/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Ceapro Inc.",
+      "resultados": 4,
+      "proveedor_id": 131691,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/131691/Ceapro-Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "CelluForce",
+      "resultados": 4,
+      "proveedor_id": 130302,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/130302/CelluForce/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Celotech Chemical Co., Ltd.",
+      "resultados": 14,
+      "proveedor_id": 30660,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/30660/Celotech-Chemical-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Chemceed",
+      "resultados": 32,
+      "proveedor_id": 21022,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/21022/Chemceed/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Chemipol",
+      "resultados": 81,
+      "proveedor_id": 124609,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/124609/Chemipol/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Chemland Co., Ltd.",
+      "resultados": 120,
+      "proveedor_id": 109349,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/109349/Chemland-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Chemyunion",
+      "resultados": 87,
+      "proveedor_id": 25305,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/25305/Chemyunion/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Chongqing Pellets Biotech Co.,Ltd.",
+      "resultados": 19,
+      "proveedor_id": 4054,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/4054/Chongqing-Pellets-Biotech-Co-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "CHT Group",
+      "resultados": 49,
+      "proveedor_id": 117723,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/117723/CHT-Group/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Citróleo",
+      "resultados": 24,
+      "proveedor_id": 30755,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/30755/Citrleo/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Clariant - Personal Care",
+      "resultados": 174,
+      "proveedor_id": 2063,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2063/Clariant---Personal-Care/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "CLR Chemisches Laboratorium Dr. Kurt Richter GmbH",
+      "resultados": 44,
+      "proveedor_id": 2133,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2133/CLR-Chemisches-Laboratorium-Dr-Kurt-Richter-GmbH/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "COBIOSA",
+      "resultados": 10,
+      "proveedor_id": 122408,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/122408/COBIOSA/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Colonial Chemical, Inc.",
+      "resultados": 115,
+      "proveedor_id": 3629,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/3629/Colonial-Chemical--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "ColorMaker Inc.",
+      "resultados": 6,
+      "proveedor_id": 2226,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2226/ColorMaker-Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Composition Materials Co., Inc.",
+      "resultados": 5,
+      "proveedor_id": 30323,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/30323/Composition-Materials-Co--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "CoSeedBioPharm Co., Ltd.",
+      "resultados": 2,
+      "proveedor_id": 122818,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/122818/CoSeedBioPharm-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "COSMACT",
+      "resultados": 61,
+      "proveedor_id": 125055,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/125055/COSMACT/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Cosmera",
+      "resultados": 54,
+      "proveedor_id": 136622,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/136622/Cosmera/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Cosmetics Factory Solutions",
+      "resultados": 7,
+      "proveedor_id": 33311,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33311/Cosmetics-Factory-Solutions/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Cosmociência Especialidades Químicas Ltda",
+      "resultados": 87,
+      "proveedor_id": 123705,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/123705/Cosmocincia-Especialidades-Qumicas-Ltda/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "COSROMA",
+      "resultados": 271,
+      "proveedor_id": 117397,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/117397/COSROMA/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Croda Beauty",
+      "resultados": 208,
+      "proveedor_id": 1832,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/1832/Croda-Beauty/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Croda Beauty Actives",
+      "resultados": 107,
+      "proveedor_id": 11024,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/11024/Croda-Beauty-Actives/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Curie Co.",
+      "resultados": 2,
+      "proveedor_id": 135538,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/135538/Curie-Co/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Cyanotech Corporation",
+      "resultados": 4,
+      "proveedor_id": 134864,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/134864/Cyanotech-Corporation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Daebong LS Co., Ltd.",
+      "resultados": 15,
+      "proveedor_id": 115226,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/115226/Daebong-LS-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Daito Kasei Kogyo Co., Ltd.",
+      "resultados": 18,
+      "proveedor_id": 13332,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/13332/Daito-Kasei-Kogyo-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Derbiotec",
+      "resultados": 2,
+      "proveedor_id": 30593,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/30593/Derbiotec/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Dow Chemical - Home and Personal Care",
+      "resultados": 205,
+      "proveedor_id": 2668,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2668/Dow-Chemical---Home-and-Personal-Care/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "DPV Produtos Quimicos Ltda.",
+      "resultados": 15,
+      "proveedor_id": 33986,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33986/DPV-Produtos-Quimicos-Ltda/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Dr. Paul Lohmann®",
+      "resultados": 11,
+      "proveedor_id": 139735,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/139735/Dr-Paul-Lohmann/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "dsm-firmenich Beauty & Care",
+      "resultados": 108,
+      "proveedor_id": 31552,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31552/dsm-firmenich-Beauty-and-Care/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Earth Supplied Products",
+      "resultados": 77,
+      "proveedor_id": 140475,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140475/Earth-Supplied-Products/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Eastar Chemical",
+      "resultados": 1,
+      "proveedor_id": 137983,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/137983/Eastar-Chemical/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Easthill Corporation",
+      "resultados": 18,
+      "proveedor_id": 116166,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/116166/Easthill-Corporation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Eastman Chemical",
+      "resultados": 9,
+      "proveedor_id": 2156,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2156/Eastman-Chemical/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "ECO OIL ARGENTINA",
+      "resultados": 4,
+      "proveedor_id": 138401,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/138401/ECO-OIL-ARGENTINA/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Ecochem Specialities Ltd.",
+      "resultados": 14,
+      "proveedor_id": 6636,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/6636/Ecochem-Specialities-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Economy Polymers & Chemicals",
+      "resultados": 20,
+      "proveedor_id": 31267,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31267/Economy-Polymers-and-Chemicals/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Ecoori",
+      "resultados": 57,
+      "proveedor_id": 117379,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/117379/Ecoori/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Ecopol Tech",
+      "resultados": 27,
+      "proveedor_id": 33361,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33361/Ecopol-Tech/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "EcoShell",
+      "resultados": 1,
+      "proveedor_id": 125570,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/125570/EcoShell/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "EFP Biotek",
+      "resultados": 71,
+      "proveedor_id": 104666,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/104666/EFP-Biotek/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Ele Corporation",
+      "resultados": 5,
+      "proveedor_id": 6399,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/6399/Ele-Corporation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Elementis",
+      "resultados": 83,
+      "proveedor_id": 2560,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2560/Elementis/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Elkay Chemicals",
+      "resultados": 18,
+      "proveedor_id": 133635,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/133635/Elkay-Chemicals/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Eternis Personal Care",
+      "resultados": 146,
+      "proveedor_id": 107417,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/107417/Eternis-Personal-Care/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Ethox Chemicals",
+      "resultados": 142,
+      "proveedor_id": 1955,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/1955/Ethox-Chemicals/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Evolva",
+      "resultados": 3,
+      "proveedor_id": 28499,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/28499/Evolva/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Evonik – Personal Care",
+      "resultados": 255,
+      "proveedor_id": 2163,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2163/Evonik-Personal-Care/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Evonik Operations GmbH, BL Silanes",
+      "resultados": 4,
+      "proveedor_id": 96779,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/96779/Evonik-Operations-GmbH--BL-Silanes/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Evonik Performance Materials GmbH, BL Oil Additives",
+      "resultados": 8,
+      "proveedor_id": 99916,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/99916/Evonik-Performance-Materials-GmbH--BL-Oil-Additives/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Exfoliante y Limpiadora Polvo de Pumita de Hess Pumice",
+      "resultados": 10,
+      "proveedor_id": 31254,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31254/Exfoliante-y-Limpiadora-Polvo-de-Pumita-de-Hess-Pumice/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Extracciones Naturales SA de CV",
+      "resultados": 3,
+      "proveedor_id": 30799,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/30799/Extracciones-Naturales-SA-de-CV/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Extractos Sigma S.A. de C.V.",
+      "resultados": 47,
+      "proveedor_id": 31055,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31055/Extractos-Sigma-SA-de-CV/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "fabriQUIMICA S.A.U.",
+      "resultados": 134,
+      "proveedor_id": 6314,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/6314/fabriQUIMICA-SAU/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Focus Quimica",
+      "resultados": 168,
+      "proveedor_id": 126146,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/126146/Focus-Quimica/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Forested",
+      "resultados": 2,
+      "proveedor_id": 136800,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/136800/Forested/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "FTC Korea Co.,Ltd",
+      "resultados": 40,
+      "proveedor_id": 125422,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/125422/FTC-Korea-Co-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Fuji-Sangyo Co., Ltd.",
+      "resultados": 5,
+      "proveedor_id": 13348,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/13348/Fuji-Sangyo-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Galaxy Surfactants Ltd.",
+      "resultados": 121,
+      "proveedor_id": 34097,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/34097/Galaxy-Surfactants-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Garden Biochemical High-tech",
+      "resultados": 8,
+      "proveedor_id": 5116,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/5116/Garden-Biochemical-High-tech/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Gattefossé",
+      "resultados": 70,
+      "proveedor_id": 2000,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2000/Gattefoss/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Geltor",
+      "resultados": 5,
+      "proveedor_id": 111807,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/111807/Geltor/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Geno",
+      "resultados": 1,
+      "proveedor_id": 126528,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/126528/Geno/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Geotech International B.V.",
+      "resultados": 418,
+      "proveedor_id": 123316,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/123316/Geotech-International-BV/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Gimar Distribution, Inc.",
+      "resultados": 139,
+      "proveedor_id": 125231,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/125231/Gimar-Distribution--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Giovanni Bozzetto Spa",
+      "resultados": 70,
+      "proveedor_id": 132312,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/132312/Giovanni-Bozzetto-Spa/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Givaudan Active Beauty",
+      "resultados": 235,
+      "proveedor_id": 1999,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/1999/Givaudan-Active-Beauty/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Glia Innovation",
+      "resultados": 6,
+      "proveedor_id": 128971,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/128971/Glia-Innovation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "GODREJ INDUSTRIES LIMITED",
+      "resultados": 132,
+      "proveedor_id": 118819,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/118819/GODREJ-INDUSTRIES-LIMITED/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Granatum Ingredients",
+      "resultados": 35,
+      "proveedor_id": 124613,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/124613/Granatum-Ingredients/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Grant Industries, Inc.",
+      "resultados": 171,
+      "proveedor_id": 4035,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/4035/Grant-Industries--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Greengredients® | SOCRI",
+      "resultados": 30,
+      "proveedor_id": 137987,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/137987/Greengredients-|-SOCRI/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Greentech",
+      "resultados": 207,
+      "proveedor_id": 2064,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2064/Greentech/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "GS Caltex Corporation",
+      "resultados": 2,
+      "proveedor_id": 119718,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/119718/GS-Caltex-Corporation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "GSI EXIM America, Inc.",
+      "resultados": 71,
+      "proveedor_id": 131693,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/131693/GSI-EXIM-America--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Guangdong Goodlight New Material Technology Co.,Ltd.",
+      "resultados": 78,
+      "proveedor_id": 135604,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/135604/Guangdong-Goodlight-New-Material-Technology-Co-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Guangzhou B-Ai Chemical Co., Ltd",
+      "resultados": 193,
+      "proveedor_id": 138988,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/138988/Guangzhou-B-Ai-Chemical-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Guangzhou Tinci Materials Technology Co.,Ltd.",
+      "resultados": 112,
+      "proveedor_id": 3407,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/3407/Guangzhou-Tinci-Materials-Technology-Co-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Hallstar",
+      "resultados": 151,
+      "proveedor_id": 2212,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2212/Hallstar/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Hangzhou Rebtech Novel Material Co., Ltd.",
+      "resultados": 110,
+      "proveedor_id": 34151,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/34151/Hangzhou-Rebtech-Novel-Material-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Hangzhou Xinfu Science & Technology Co., Ltd",
+      "resultados": 13,
+      "proveedor_id": 141023,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/141023/Hangzhou-Xinfu-Science-and-Technology-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Haus of Innovation",
+      "resultados": 6,
+      "proveedor_id": 139458,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/139458/Haus-of-Innovation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Health & Beauty Solutions, Inc.",
+      "resultados": 31,
+      "proveedor_id": 1795,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/1795/Health-and-Beauty-Solutions--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Heide Indústria e Comércio Ltda.",
+      "resultados": 19,
+      "proveedor_id": 33517,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33517/Heide-Indstria-e-Comrcio-Ltda/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Herbarom Laboratoire",
+      "resultados": 61,
+      "proveedor_id": 134758,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/134758/Herbarom-Laboratoire/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Hester Quimica",
+      "resultados": 4,
+      "proveedor_id": 31038,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31038/Hester-Quimica/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Hierbas Patagonicas",
+      "resultados": 7,
+      "proveedor_id": 31341,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31341/Hierbas-Patagonicas/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Holiferm",
+      "resultados": 2,
+      "proveedor_id": 135812,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/135812/Holiferm/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "HONY",
+      "resultados": 31,
+      "proveedor_id": 135702,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/135702/HONY/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Hubei Artec Biotechnology Co., Ltd.",
+      "resultados": 6,
+      "proveedor_id": 33306,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33306/Hubei-Artec-Biotechnology-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Hyundai Bioland Co., Ltd.",
+      "resultados": 58,
+      "proveedor_id": 122201,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/122201/Hyundai-Bioland-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "ICHIMARU PHARCOS CO., LTD.",
+      "resultados": 125,
+      "proveedor_id": 113498,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/113498/ICHIMARU-PHARCOS-CO--LTD/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "IFF's Health & Biosciences",
+      "resultados": 5,
+      "proveedor_id": 16086,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/16086/IFFs-Health-and-Biosciences/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Ikeda Corporation",
+      "resultados": 663,
+      "proveedor_id": 13352,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/13352/Ikeda-Corporation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Imderma Laboratories Co., Ltd.",
+      "resultados": 42,
+      "proveedor_id": 136681,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/136681/Imderma-Laboratories-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Imerys",
+      "resultados": 32,
+      "proveedor_id": 34101,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/34101/Imerys/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "In Vitro Plant-Tech",
+      "resultados": 7,
+      "proveedor_id": 138586,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/138586/In-Vitro-Plant-Tech/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Inca Oil SA",
+      "resultados": 8,
+      "proveedor_id": 33518,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33518/Inca-Oil-SA/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "INDERMAL",
+      "resultados": 32,
+      "proveedor_id": 114553,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/114553/INDERMAL/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Indorama Ventures",
+      "resultados": 81,
+      "proveedor_id": 5405,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/5405/Indorama-Ventures/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Industrial Química Lasem, S.A.U.",
+      "resultados": 44,
+      "proveedor_id": 127122,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/127122/Industrial-Qumica-Lasem--SAU/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "INEOS Oligomers",
+      "resultados": 24,
+      "proveedor_id": 33198,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33198/INEOS-Oligomers/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Innocentriq Corp.",
+      "resultados": 21,
+      "proveedor_id": 136189,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/136189/Innocentriq-Corp/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Innospec Performance Chemicals",
+      "resultados": 336,
+      "proveedor_id": 3905,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/3905/Innospec-Performance-Chemicals/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "INNOVA BM",
+      "resultados": 9,
+      "proveedor_id": 121557,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/121557/INNOVA-BM/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Innovacos",
+      "resultados": 19,
+      "proveedor_id": 120349,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/120349/Innovacos/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Inolex",
+      "resultados": 99,
+      "proveedor_id": 1884,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/1884/Inolex/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Intiki",
+      "resultados": 3,
+      "proveedor_id": 102322,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/102322/Intiki/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "IWASE COSFA CO., LTD.",
+      "resultados": 21,
+      "proveedor_id": 13340,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/13340/IWASE-COSFA-CO--LTD/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "JIANGSU JIAYUAN BIOTECHNOLOGY CO., LTD (former NANJING DUOYUAN BIOCHEMISTRY CO.,LTD)",
+      "resultados": 8,
+      "proveedor_id": 3033,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/3033/JIANGSU-JIAYUAN-BIOTECHNOLOGY-CO--LTD-former-NANJING-DUOYUAN-BIOCHEMISTRY-CO-LTD/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "JOJOBA DESERT INC.",
+      "resultados": 13,
+      "proveedor_id": 140478,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140478/JOJOBA-DESERT-INC/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Jover Scientech SL",
+      "resultados": 31,
+      "proveedor_id": 109394,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/109394/Jover-Scientech-SL/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "JRS - J. Rettenmaier & Söhne GmbH & Co. KG",
+      "resultados": 29,
+      "proveedor_id": 33684,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33684/JRS---J-Rettenmaier-and-Shne-GmbH-and-Co-KG/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Kahai SAS",
+      "resultados": 1,
+      "proveedor_id": 135383,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/135383/Kahai-SAS/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Kahl GmbH & Co. KG",
+      "resultados": 78,
+      "proveedor_id": 134860,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/134860/Kahl-GmbH-and-Co-KG/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Kale Care Chemicals",
+      "resultados": 203,
+      "proveedor_id": 122699,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/122699/Kale-Care-Chemicals/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Kaneka Corporation",
+      "resultados": 3,
+      "proveedor_id": 109262,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/109262/Kaneka-Corporation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Kao Chemicals Europe, S.L.",
+      "resultados": 77,
+      "proveedor_id": 33232,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33232/Kao-Chemicals-Europe--SL/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Keraplast Manufacturing",
+      "resultados": 5,
+      "proveedor_id": 105239,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/105239/Keraplast-Manufacturing/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Kewpie Corp. Japan",
+      "resultados": 18,
+      "proveedor_id": 13305,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/13305/Kewpie-Corp-Japan/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "KH Neochem Americas, Inc.",
+      "resultados": 9,
+      "proveedor_id": 31222,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31222/KH-Neochem-Americas--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "KimiKa, LLC (Formerly Cosphatech)",
+      "resultados": 424,
+      "proveedor_id": 33092,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33092/KimiKa--LLC-Formerly-Cosphatech/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Koster Keunen, Inc.",
+      "resultados": 109,
+      "proveedor_id": 132380,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/132380/Koster-Keunen--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Kumar Organic Products Limited",
+      "resultados": 43,
+      "proveedor_id": 33657,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33657/Kumar-Organic-Products-Limited/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Kuraray Co., Ltd.",
+      "resultados": 1,
+      "proveedor_id": 138924,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/138924/Kuraray-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "KYOWA PHARMA CHEMICAL CO., LTD.",
+      "resultados": 5,
+      "proveedor_id": 2490,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2490/KYOWA-PHARMA-CHEMICAL-CO--LTD/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Laboratoires Prod'Hyg",
+      "resultados": 283,
+      "proveedor_id": 2125,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2125/Laboratoires-ProdHyg/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Laboratorios Argenol",
+      "resultados": 17,
+      "proveedor_id": 123790,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/123790/Laboratorios-Argenol/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Lalilab, Inc.",
+      "resultados": 4,
+      "proveedor_id": 31325,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31325/Lalilab--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Lamberti",
+      "resultados": 57,
+      "proveedor_id": 140288,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140288/Lamberti/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Lanco S.A.",
+      "resultados": 5,
+      "proveedor_id": 110199,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/110199/Lanco-SA/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "LANXESS (former Emerald Performance Materials)",
+      "resultados": 10,
+      "proveedor_id": 111853,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/111853/LANXESS-former-Emerald-Performance-Materials/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "LB Processors",
+      "resultados": 3,
+      "proveedor_id": 138527,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/138527/LB-Processors/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Lessonia",
+      "resultados": 160,
+      "proveedor_id": 135399,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/135399/Lessonia/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Lipoid Kosmetik AG",
+      "resultados": 409,
+      "proveedor_id": 31163,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31163/Lipoid-Kosmetik-AG/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Lipomize",
+      "resultados": 5,
+      "proveedor_id": 31023,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31023/Lipomize/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Lipotec S.A.U.",
+      "resultados": 101,
+      "proveedor_id": 2671,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2671/Lipotec-SAU/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "LipoTrue, S.L.",
+      "resultados": 5,
+      "proveedor_id": 127085,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/127085/LipoTrue--SL/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Longevitics Ltd.",
+      "resultados": 1,
+      "proveedor_id": 33789,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33789/Longevitics-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Lubrizol",
+      "resultados": 245,
+      "proveedor_id": 1813,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/1813/Lubrizol/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Lucas Meyer Cosmetics - by Clariant",
+      "resultados": 144,
+      "proveedor_id": 4500,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/4500/Lucas-Meyer-Cosmetics---by-Clariant/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "LUXON Co., Ltd.",
+      "resultados": 63,
+      "proveedor_id": 122008,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/122008/LUXON-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Lygos",
+      "resultados": 1,
+      "proveedor_id": 129841,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/129841/Lygos/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "MacroCare Tech Co., Ltd.",
+      "resultados": 18,
+      "proveedor_id": 115869,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/115869/MacroCare-Tech-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Maian",
+      "resultados": 9,
+      "proveedor_id": 126856,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/126856/Maian/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Mamta Polycoats",
+      "resultados": 1,
+      "proveedor_id": 102365,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/102365/Mamta-Polycoats/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Mantrose-Haeuser Co., Inc.",
+      "resultados": 12,
+      "proveedor_id": 6042,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/6042/Mantrose-Haeuser-Co--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "McKinley Resources Incorporated",
+      "resultados": 37,
+      "proveedor_id": 18578,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/18578/McKinley-Resources-Incorporated/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Megh Industria e Comercio Ltda",
+      "resultados": 3,
+      "proveedor_id": 139361,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/139361/Megh-Industria-e-Comercio-Ltda/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Melt&Marble AB",
+      "resultados": 1,
+      "proveedor_id": 140406,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140406/MeltandMarble-AB/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Mexialoe Laboratorios, S.A. de C.V.",
+      "resultados": 5,
+      "proveedor_id": 6606,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/6606/Mexialoe-Laboratorios--SA-de-CV/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "MFCI Co.,Ltd.",
+      "resultados": 60,
+      "proveedor_id": 5298,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/5298/MFCI-Co-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "MIFI Bioceuticals",
+      "resultados": 27,
+      "proveedor_id": 132326,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/132326/MIFI-Bioceuticals/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Minasolve",
+      "resultados": 32,
+      "proveedor_id": 33962,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33962/Minasolve/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Miwon Commercial Co., Ltd.",
+      "resultados": 90,
+      "proveedor_id": 18379,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/18379/Miwon-Commercial-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Miyoshi America, Inc.",
+      "resultados": 145,
+      "proveedor_id": 136682,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/136682/Miyoshi-America--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Miyoshi Europe",
+      "resultados": 80,
+      "proveedor_id": 13308,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/13308/Miyoshi-Europe/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Momentive Performance Materials",
+      "resultados": 43,
+      "proveedor_id": 2153,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2153/Momentive-Performance-Materials/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Multiceras",
+      "resultados": 19,
+      "proveedor_id": 5176,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/5176/Multiceras/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Nalu Bio",
+      "resultados": 1,
+      "proveedor_id": 116209,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/116209/Nalu-Bio/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Nanomateriales, S.A. DE C.V.",
+      "resultados": 4,
+      "proveedor_id": 24026,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/24026/Nanomateriales--SA-DE-CV/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "NanoScoping",
+      "resultados": 36,
+      "proveedor_id": 125337,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/125337/NanoScoping/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "NanoVec",
+      "resultados": 119,
+      "proveedor_id": 33723,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33723/NanoVec/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Nanovetores",
+      "resultados": 56,
+      "proveedor_id": 16941,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/16941/Nanovetores/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Natura Aeropack Corporation",
+      "resultados": 42,
+      "proveedor_id": 126947,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/126947/Natura-Aeropack-Corporation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Natural Plant Products, LLC",
+      "resultados": 3,
+      "proveedor_id": 30193,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/30193/Natural-Plant-Products--LLC/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Naturalin",
+      "resultados": 50,
+      "proveedor_id": 140176,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140176/Naturalin/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Naturally Australian Products",
+      "resultados": 68,
+      "proveedor_id": 134260,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/134260/Naturally-Australian-Products/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Naturaloils",
+      "resultados": 3,
+      "proveedor_id": 33088,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33088/Naturaloils/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Nature Coatings",
+      "resultados": 2,
+      "proveedor_id": 131224,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/131224/Nature-Coatings/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Nature-Tech Ingredients",
+      "resultados": 11,
+      "proveedor_id": 131977,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/131977/Nature-Tech-Ingredients/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "NATUROCHIM S.A.S.",
+      "resultados": 27,
+      "proveedor_id": 103660,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/103660/NATUROCHIM-SAS/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Neelikon Food Dyes & Chemicals Ltd.",
+      "resultados": 163,
+      "proveedor_id": 118348,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/118348/Neelikon-Food-Dyes-and-Chemicals-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "New Directions Aromatics",
+      "resultados": 429,
+      "proveedor_id": 128237,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/128237/New-Directions-Aromatics/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Nexmos Co., Ltd.",
+      "resultados": 5,
+      "proveedor_id": 111100,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/111100/Nexmos-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Next Step Labs",
+      "resultados": 6,
+      "proveedor_id": 139206,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/139206/Next-Step-Labs/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Neyber SAS",
+      "resultados": 40,
+      "proveedor_id": 31261,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31261/Neyber-SAS/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "NFC Corporation",
+      "resultados": 13,
+      "proveedor_id": 115872,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/115872/NFC-Corporation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "NIPPON FINE CHEMICAL CO., LTD.",
+      "resultados": 30,
+      "proveedor_id": 111953,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/111953/NIPPON-FINE-CHEMICAL-CO--LTD/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "NOF CORPORATION",
+      "resultados": 33,
+      "proveedor_id": 116522,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/116522/NOF-CORPORATION/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Nouryon",
+      "resultados": 51,
+      "proveedor_id": 6486,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/6486/Nouryon/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Novaphene Specialities Pvt. Ltd.",
+      "resultados": 76,
+      "proveedor_id": 134762,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/134762/Novaphene-Specialities-Pvt-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Nubiola",
+      "resultados": 5,
+      "proveedor_id": 4687,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/4687/Nubiola/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Nucell Pharma Corp",
+      "resultados": 15,
+      "proveedor_id": 131188,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/131188/Nucell-Pharma-Corp/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Organo Sintesis",
+      "resultados": 8,
+      "proveedor_id": 31081,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31081/Organo-Sintesis/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "ORGINOR CHEMICAL S.A.C",
+      "resultados": 18,
+      "proveedor_id": 31002,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31002/ORGINOR-CHEMICAL-SAC/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "P2 Science, Inc.",
+      "resultados": 25,
+      "proveedor_id": 114265,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/114265/P2-Science--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Paramelt",
+      "resultados": 18,
+      "proveedor_id": 109473,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/109473/Paramelt/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Patech",
+      "resultados": 46,
+      "proveedor_id": 140889,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140889/Patech/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Phoenix Chemical, Inc.",
+      "resultados": 151,
+      "proveedor_id": 2126,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2126/Phoenix-Chemical--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "PlantaRei Biotech S.r.l.",
+      "resultados": 4,
+      "proveedor_id": 140388,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140388/PlantaRei-Biotech-Srl/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Polygal AG",
+      "resultados": 15,
+      "proveedor_id": 110520,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/110520/Polygal-AG/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "PolymerExpert",
+      "resultados": 8,
+      "proveedor_id": 117631,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/117631/PolymerExpert/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Presperse",
+      "resultados": 268,
+      "proveedor_id": 2168,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2168/Presperse/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Primient",
+      "resultados": 1,
+      "proveedor_id": 3150,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/3150/Primient/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Probiotical S.p.A",
+      "resultados": 11,
+      "proveedor_id": 141466,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/141466/Probiotical-SpA/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Provital",
+      "resultados": 381,
+      "proveedor_id": 4929,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/4929/Provital/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "PureTech Scientific",
+      "resultados": 4,
+      "proveedor_id": 2172,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2172/PureTech-Scientific/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "QUIMIVITA PRODUCTS SL",
+      "resultados": 28,
+      "proveedor_id": 121977,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/121977/QUIMIVITA-PRODUCTS-SL/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Qverse Beauty",
+      "resultados": 2,
+      "proveedor_id": 140947,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140947/Qverse-Beauty/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "RFH BioTek Inc.",
+      "resultados": 1,
+      "proveedor_id": 135585,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/135585/RFH-BioTek-Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "ROELMI HPC USA",
+      "resultados": 83,
+      "proveedor_id": 124564,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/124564/ROELMI-HPC-USA/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Roquette",
+      "resultados": 26,
+      "proveedor_id": 127816,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/127816/Roquette/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Sabinsa Corporation",
+      "resultados": 52,
+      "proveedor_id": 1954,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/1954/Sabinsa-Corporation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "SAES Chemicals",
+      "resultados": 7,
+      "proveedor_id": 132646,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/132646/SAES-Chemicals/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Salicylates and Chemicals Pvt Ltd.",
+      "resultados": 99,
+      "proveedor_id": 139380,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/139380/Salicylates-and-Chemicals-Pvt-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Samyang KCI Corporation",
+      "resultados": 110,
+      "proveedor_id": 110638,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/110638/Samyang-KCI-Corporation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Sappi Biotech",
+      "resultados": 5,
+      "proveedor_id": 112002,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/112002/Sappi-Biotech/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Sasol Chemicals",
+      "resultados": 49,
+      "proveedor_id": 2263,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2263/Sasol-Chemicals/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "SCHÜTZEN Chemical Group",
+      "resultados": 5,
+      "proveedor_id": 99381,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/99381/SCHTZEN-Chemical-Group/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Scott Bader",
+      "resultados": 2,
+      "proveedor_id": 113874,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/113874/Scott-Bader/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "SENSIENT BEAUTY",
+      "resultados": 507,
+      "proveedor_id": 1996,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/1996/SENSIENT-BEAUTY/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "SEPPIC",
+      "resultados": 145,
+      "proveedor_id": 2147,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2147/SEPPIC/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Shanghai Coachchem Technology Co., Ltd.",
+      "resultados": 60,
+      "proveedor_id": 131979,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/131979/Shanghai-Coachchem-Technology-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Shantou Longhua Pearl Lustre Pigments Co.,Ltd.",
+      "resultados": 5,
+      "proveedor_id": 6446,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/6446/Shantou-Longhua-Pearl-Lustre-Pigments-Co-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Shay & Company",
+      "resultados": 57,
+      "proveedor_id": 140745,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140745/Shay-and-Company/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "SHELL",
+      "resultados": 7,
+      "proveedor_id": 134728,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/134728/SHELL/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Shell MDS",
+      "resultados": 5,
+      "proveedor_id": 140471,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140471/Shell-MDS/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Shenzhen Winkey Technology Co., Ltd.",
+      "resultados": 96,
+      "proveedor_id": 120655,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/120655/Shenzhen-Winkey-Technology-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Shin-Etsu Silicones of America, Inc.",
+      "resultados": 78,
+      "proveedor_id": 5455,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/5455/Shin-Etsu-Silicones-of-America--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Sinerga",
+      "resultados": 55,
+      "proveedor_id": 123757,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/123757/Sinerga/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Sino Lion",
+      "resultados": 84,
+      "proveedor_id": 6287,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/6287/Sino-Lion/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Sisterna",
+      "resultados": 8,
+      "proveedor_id": 5322,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/5322/Sisterna/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "SMA Collaboratives",
+      "resultados": 95,
+      "proveedor_id": 129506,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/129506/SMA-Collaboratives/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "SNF SAS",
+      "resultados": 32,
+      "proveedor_id": 102459,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/102459/SNF-SAS/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Solabia Biochemistry AG",
+      "resultados": 77,
+      "proveedor_id": 2250,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/2250/Solabia-Biochemistry-AG/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Solabia Group",
+      "resultados": 89,
+      "proveedor_id": 31035,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/31035/Solabia-Group/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Solvay",
+      "resultados": 8,
+      "proveedor_id": 139012,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/139012/Solvay/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Sophim",
+      "resultados": 72,
+      "proveedor_id": 114664,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/114664/Sophim/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Sorrento Specialty Products",
+      "resultados": 4,
+      "proveedor_id": 130504,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/130504/Sorrento-Specialty-Products/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Stearinerie Dubois",
+      "resultados": 52,
+      "proveedor_id": 33105,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33105/Stearinerie-Dubois/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Stepan/Tebras",
+      "resultados": 102,
+      "proveedor_id": 33168,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33168/Stepan-Tebras/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Strahl and Pitsch",
+      "resultados": 161,
+      "proveedor_id": 136847,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/136847/Strahl-and-Pitsch/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Sudarshan Mexico S. de R.L. de CV.",
+      "resultados": 137,
+      "proveedor_id": 109784,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/109784/Sudarshan-Mexico-S-de-RL-de-CV/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Sun Chemical",
+      "resultados": 536,
+      "proveedor_id": 33161,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33161/Sun-Chemical/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "SUNFINE GLOBAL Co., Ltd.",
+      "resultados": 58,
+      "proveedor_id": 121689,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/121689/SUNFINE-GLOBAL-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Sunjin Beauty Science",
+      "resultados": 124,
+      "proveedor_id": 3860,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/3860/Sunjin-Beauty-Science/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Sustainable Botanicals International",
+      "resultados": 15,
+      "proveedor_id": 128617,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/128617/Sustainable-Botanicals-International/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Swedish Algae Factory",
+      "resultados": 1,
+      "proveedor_id": 140165,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140165/Swedish-Algae-Factory/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Syensqo",
+      "resultados": 147,
+      "proveedor_id": 1984,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/1984/Syensqo/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Symrise",
+      "resultados": 134,
+      "proveedor_id": 4743,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/4743/Symrise/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Sytheon",
+      "resultados": 10,
+      "proveedor_id": 137170,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/137170/Sytheon/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Tagra Biotechnologies Ltd.",
+      "resultados": 26,
+      "proveedor_id": 125458,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/125458/Tagra-Biotechnologies-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Tavares Chemical Ltda",
+      "resultados": 30,
+      "proveedor_id": 131906,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/131906/Tavares-Chemical-Ltda/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Tayca Corporation",
+      "resultados": 29,
+      "proveedor_id": 13312,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/13312/Tayca-Corporation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "TC USA Inc",
+      "resultados": 31,
+      "proveedor_id": 137526,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/137526/TC-USA-Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Terramater",
+      "resultados": 25,
+      "proveedor_id": 33121,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33121/Terramater/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "The Garden of Naturalsolution Co., Ltd. (former Natural Solution Co.,Ltd.)",
+      "resultados": 219,
+      "proveedor_id": 18384,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/18384/The-Garden-of-Naturalsolution-Co--Ltd-former-Natural-Solution-Co-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "The Snail House",
+      "resultados": 1,
+      "proveedor_id": 133830,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/133830/The-Snail-House/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Thomas Swan & Company Limited",
+      "resultados": 6,
+      "proveedor_id": 139242,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/139242/Thomas-Swan-and-Company-Limited/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "THOR",
+      "resultados": 101,
+      "proveedor_id": 118099,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/118099/THOR/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "TRI-K Industries, Inc.",
+      "resultados": 88,
+      "proveedor_id": 1957,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/1957/TRI-K-Industries--Inc/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Triplet Soluções em Biotecnologia Ltda.",
+      "resultados": 5,
+      "proveedor_id": 141700,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/141700/Triplet-Solues-em-Biotecnologia-Ltda/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Unger",
+      "resultados": 6,
+      "proveedor_id": 98207,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/98207/Unger/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Univar Solutions",
+      "resultados": 374,
+      "proveedor_id": 124817,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/124817/Univar-Solutions/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Van Aroma",
+      "resultados": 123,
+      "proveedor_id": 101861,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/101861/Van-Aroma/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Vantage Personal Care",
+      "resultados": 79,
+      "proveedor_id": 10893,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/10893/Vantage-Personal-Care/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "VARIATI SPA",
+      "resultados": 20,
+      "proveedor_id": 124676,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/124676/VARIATI-SPA/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Velden",
+      "resultados": 1,
+      "proveedor_id": 140588,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/140588/Velden/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "VITAL-CHEM Zhuhai Co., Ltd.",
+      "resultados": 39,
+      "proveedor_id": 15396,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/15396/VITAL-CHEM-Zhuhai-Co--Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Vivify Beauty Care",
+      "resultados": 450,
+      "proveedor_id": 5618,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/5618/Vivify-Beauty-Care/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "VIVIMED LABS LTD.",
+      "resultados": 51,
+      "proveedor_id": 6348,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/6348/VIVIMED-LABS-LTD/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "VIZOR",
+      "resultados": 14,
+      "proveedor_id": 120653,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/120653/VIZOR/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "VVF (India) Limited",
+      "resultados": 38,
+      "proveedor_id": 120207,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/120207/VVF-India-Limited/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Vytrus Biotech",
+      "resultados": 16,
+      "proveedor_id": 104497,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/104497/Vytrus-Biotech/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Wacker Chemical Corporation",
+      "resultados": 65,
+      "proveedor_id": 5140,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/5140/Wacker-Chemical-Corporation/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "WeylChem Performance Products GmbH",
+      "resultados": 10,
+      "proveedor_id": 104821,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/104821/WeylChem-Performance-Products-GmbH/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Yosen Indústria e Comércio de Produtos para a Saúde",
+      "resultados": 28,
+      "proveedor_id": 122710,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/122710/Yosen-Indstria-e-Comrcio-de-Produtos-para-a-Sade/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Zhejiang NHU Comp. Ltd.",
+      "resultados": 21,
+      "proveedor_id": 33950,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/33950/Zhejiang-NHU-Comp-Ltd/Product",
+      "industria": "PersonalCare"
+    },
+    {
+      "nombre": "Zschimmer & Schwarz Italiana S.p.A.",
+      "resultados": 105,
+      "proveedor_id": 120441,
+      "url_perfil": "https://www.ulprospector.com/es/la/PersonalCare/Suppliers/120441/Zschimmer-and-Schwarz-Italiana-SpA/Product",
+      "industria": "PersonalCare"
+    }
+  ],
+  "http_status": 200,
+  "metricas": {
+    "categorias": 63,
+    "proveedores": 346,
+    "materiales": 2,
+    "segundos": 14.0
+  }
+}

@@ -62,6 +62,9 @@ $sql = (string) file_get_contents($schemaFile);
 executarScript($pdo, $sql);
 echo "  ✓ Tablas listas" . PHP_EOL;
 
+echo "▶ Aplicando migraciones incrementales…" . PHP_EOL;
+aplicarMigraciones($pdo);
+
 if ($seed) {
     $seeder = APP_BASE . '/database/seed.php';
     if (is_file($seeder)) {
@@ -90,6 +93,49 @@ if ($admins === 0) {
 
 echo "✓ Migración terminada." . PHP_EOL;
 echo "  Recuerda: la contraseña del administrador demo debe cambiarse antes de publicar." . PHP_EOL;
+
+/**
+ * Aplica archivos PHP de database/migrations/ una sola vez.
+ * Cada archivo devuelve una función que recibe PDO y es idempotente.
+ */
+function aplicarMigraciones(PDO $pdo): void
+{
+    $dir = APP_BASE . '/database/migrations';
+    if (!is_dir($dir)) {
+        echo "  · Sin migraciones pendientes" . PHP_EOL;
+        return;
+    }
+    $pdo->exec('CREATE TABLE IF NOT EXISTS schema_migrations (
+        id VARCHAR(190) NOT NULL,
+        aplicada_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci');
+
+    $aplicadas = $pdo->query('SELECT id FROM schema_migrations')->fetchAll(PDO::FETCH_COLUMN);
+    $archivos = glob($dir . '/*.php') ?: [];
+    sort($archivos);
+
+    $pendientes = 0;
+    foreach ($archivos as $archivo) {
+        $id = basename($archivo);
+        if (in_array($id, $aplicadas, true)) {
+            continue;
+        }
+        $migracion = require $archivo;
+        if (!is_callable($migracion)) {
+            fwrite(STDERR, "  ✖ La migración {$id} no devuelve una función invocable" . PHP_EOL);
+            continue;
+        }
+        $migracion($pdo);
+        $stmt = $pdo->prepare('INSERT INTO schema_migrations (id) VALUES (?)');
+        $stmt->execute([$id]);
+        echo "  ✓ {$id}" . PHP_EOL;
+        $pendientes++;
+    }
+    if ($pendientes === 0) {
+        echo "  · Sin migraciones pendientes" . PHP_EOL;
+    }
+}
 
 /**
  * Ejecuta un script SQL separando por punto y coma (ignora comentarios).

@@ -42,5 +42,20 @@
         <?php foreach ($materiales as $material): $claves = []; require APP_BASE . '/app/Views/partials/material-card.php'; endforeach; ?>
       </div>
     <?php endif; ?>
+
+    <?php if (($anuncios ?? []) !== []): ?>
+      <div class="encabezado-seccion" style="margin:2.2rem 0 1.2rem">
+        <div class="encabezado-seccion__texto">
+          <span class="eyebrow">Marketplace</span>
+          <h2 style="font-size:1.55rem">Anuncios publicados</h2>
+        </div>
+        <a class="enlace-flecha texto-pequeno" href="<?= url('/anuncios?q=' . urlencode((string) $proveedor['nombre'])) ?>">Ver en anuncios <?= icon('arrow-right') ?></a>
+      </div>
+      <div class="grid grid--3">
+        <?php foreach ($anuncios as $anuncio): ?>
+          <?php require APP_BASE . '/app/Views/partials/anuncio-card.php'; ?>
+        <?php endforeach; ?>
+      </div>
+    <?php endif; ?>
   </div>
 </section>

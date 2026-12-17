@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Controllers\Admin;
 
 use App\Core\Database;
+use App\Models\Anuncio;
 use App\Models\Lead;
 
 final class DashboardController extends AdminController
@@ -19,6 +20,8 @@ final class DashboardController extends AdminController
             'busquedas'    => (int) Database::scalar('SELECT COUNT(*) FROM search_logs WHERE creado_en >= DATE_SUB(NOW(), INTERVAL 30 DAY)'),
         ];
         $leads = Lead::estadisticas();
+        $marketplace = Anuncio::estadisticas();
+        $anunciosPendientes = Anuncio::listarAdmin(['estado' => 'pendiente', 'pagina' => 1], 5)['items'];
         $recientes = Lead::listar(['pagina' => 1], 6)['items'];
         $porEstado = Database::fetchAll('SELECT estado, COUNT(*) AS total FROM leads GROUP BY estado ORDER BY total DESC');
         $topMateriales = Database::fetchAll(
@@ -37,6 +40,8 @@ final class DashboardController extends AdminController
             'titulo'        => 'Resumen',
             'stats'         => $stats,
             'leads'         => $leads,
+            'marketplace'   => $marketplace,
+            'anunciosPendientes' => $anunciosPendientes,
             'recientes'     => $recientes,
             'porEstado'     => $porEstado,
             'topMateriales' => $topMateriales,

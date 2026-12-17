@@ -174,3 +174,70 @@ tar czf ~/backups/arcillas-files-$(date +%F).tar.gz \
 
 Programa respaldos semanales y rota `storage/logs/` si crece. Revisa
 `/admin/calculadoras` y `/admin/leads` para detectar uso anómalo.
+
+## 9. Marketplace de anuncios (actualización 2026-11)
+
+La versión con marketplace agrega cuatro tablas (`supplier_accounts`, `ad_plans`,
+`ad_subscriptions`, `advertisements`), dos columnas en `leads` y el tipo
+`anuncio`. En el servidor, después de desplegar el código:
+
+```bash
+# Aplica el esquema y la migración incremental (no borra datos)
+php tools/migrate.php
+
+# Crea planes, anuncios demo y textos de operación si aún no existen
+php database/seed.php
+```
+
+Verificación:
+
+```bash
+./tools/smoke.sh https://arcillas.mx      # incluye /anuncios y /anunciate
+```
+
+1. Entrar a `/admin/planes` y ajustar precios/beneficios reales.
+2. Revisar `/admin/configuracion` → clave `pago_instrucciones` (transferencia,
+   CLABE, facturación).
+3. Confirmar pagos en `/admin/planes/suscripciones` (botón «Confirmar pago»).
+4. Moderar los anuncios demo: `/admin/anuncios` (despublicar o reemplazar por
+   ofertas reales).
+5. Si se importaron empresas con `tools/importar_scraped.php`, quedan inactivas:
+   verificarlas y completar materiales antes de activarlas.
+
+El scraper de Python **no se ejecuta en producción**: es una herramienta de
+operación local. Sus salidas (`resources/data/scraped/`) no se publican ni se
+sirven desde el sitio.
+
+## 10. Notas de la actualización 2026-11 (marketplace + registro)
+
+`tools/deploy.sh` ahora:
+
+- Sincroniza `resources/` (necesario para `database/seed.php`; antes no se subía).
+- Excluye `public/uploads/` del rsync de `public/` para **no borrar** las imágenes
+  subidas en producción.
+- Mantiene las exclusiones de `.venv`, `__pycache__` y `.cache` del scraper.
+
+Procedimiento aplicado y recomendado para futuras actualizaciones:
+
+```bash
+# 1) Respaldo de BD (desde una sesión SSH al servidor)
+cd ~/domains/arcillas.mx/public_html
+mkdir -p ~/backups
+php -r '$e=parse_ini_file(".env"); ...'   # o mysqldump con MYSQL_PWD
+# 2) Desplegar código
+./tools/deploy.sh
+# 3) Migrar (crea tablas nuevas y aplica database/migrations/)
+ssh … "cd ~/domains/arcillas.mx/public_html && php tools/migrate.php"
+# 4) Sembrar lo que falte SIN sobrescribir settings existentes
+ssh … "cd ~/domains/arcillas.mx/public_html && php database/seed.php"
+# 5) Verificar
+./tools/smoke.sh https://arcillas.mx
+```
+
+Respaldos de esta actualización: `~/backups/arcillas-pre-marketplace-*.sql.gz`
+en el servidor de Hostinger. Si se cambia `app/bootstrap.php` (`APP_VERSION`),
+se refrescan los assets con caché (`app.css?v=…`).
+
+El registro de proveedores integrado en `/proveedores` queda activo en
+producción; los envíos crean un lead con fuente `directorio:proveedores` y se
+notifican por SMTP al equipo y al interesado.

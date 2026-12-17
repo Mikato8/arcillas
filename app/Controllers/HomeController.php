@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Core\Database;
+use App\Models\Anuncio;
 use App\Models\Categoria;
 use App\Models\Industria;
 use App\Models\Lead;
@@ -19,6 +20,8 @@ final class HomeController extends Controller
         $categorias = Categoria::conMateriales(8);
         $industrias = Industria::todas();
         $proveedores = Proveedor::destacados(4);
+        $anuncios = Anuncio::destacados(4);
+        $zonas = zonas_con_conteos(Anuncio::conteosPorZona());
         $ultimos = Database::fetchAll(
             'SELECT m.*, c.nombre AS categoria_nombre, c.slug AS categoria_slug
              FROM materials m INNER JOIN categories c ON c.id = m.category_id
@@ -33,17 +36,19 @@ final class HomeController extends Controller
         ];
 
         $this->view('pages/home', [
-            'titulo'       => 'Arcillas y minerales no ferrosos para la industria mexicana',
+            'titulo'       => 'Directorio técnico e intermediario de arcillas y minerales no ferrosos',
             'destacados'   => $destacados,
             'clavesDestacados' => $clavesDestacados,
             'categorias'   => $categorias,
             'industrias'   => $industrias,
             'proveedores'  => $proveedores,
+            'anuncios'     => $anuncios,
+            'zonas'        => $zonas,
             'ultimos'      => $ultimos,
             'totales'      => $totales,
             'meta'         => [
-                'titulo'      => 'Arcillas MX · Directorio técnico de arcillas y minerales no ferrosos',
-                'descripcion' => 'Encuentra caolín, bentonita, arcillas cerámicas, sílice, feldespatos y concentrados de minerales no ferrosos. Fichas técnicas, proveedores verificados y calculadoras industriales para compradores y formuladores en México.',
+                'titulo'      => 'Arcillas MX · Directorio técnico e intermediario de minerales',
+                'descripcion' => 'Directorio técnico e intermediario: te conseguimos el mineral con la especificación correcta y un proveedor validado. Fichas, calculadoras y cotización en 24 h.',
                 'json_ld'     => [$this->schemaOrganizacion()],
             ],
         ]);
@@ -60,7 +65,7 @@ final class HomeController extends Controller
             'url'      => url('/'),
             'email'    => (string) setting('empresa_email', 'contacto@arcillas.mx'),
             'telephone' => (string) setting('empresa_telefono', ''),
-            'description' => 'Intermediación y desarrollo de proveeduría de arcillas y minerales no metálicos para la industria mexicana.',
+            'description' => 'Directorio técnico e intermediario de arcillas y minerales no ferrosos: te conseguimos el mineral con la especificación correcta y un proveedor validado.',
             'address'  => [
                 '@type'           => 'PostalAddress',
                 'addressCountry'  => 'MX',

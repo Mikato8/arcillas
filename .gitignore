@@ -29,3 +29,8 @@ capturas/**
 # Base de datos volcada
 database/*.dump
 database/*.sql.gz
+
+# Scraper (Python · Scrapling)
+/tools/scraper/.venv/
+/tools/scraper/.cache/
+/tools/scraper/__pycache__/

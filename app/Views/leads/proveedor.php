@@ -26,44 +26,13 @@ $msg = static fn (string $k): string => isset($errores[$k]) ? '<span class="mens
         <div class="aviso-info" style="margin-top:1rem">No publicamos tu información de contacto ni tus precios sin autorización.</div>
       </div>
 
-      <form class="formulario tarjeta" style="padding:1.6rem" method="post" action="<?= url('/soy-proveedor') ?>">
-        <?= csrf_field() ?>
-        <div class="honeypot"><label>Sitio web<input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
-        <div class="fila-campos">
-          <div class="campo<?= $err('nombre') ?>"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" type="text" value="<?= $val('nombre') ?>" required><?= $msg('nombre') ?></div>
-          <div class="campo<?= $err('empresa') ?>"><label for="empresa">Empresa *</label><input id="empresa" name="empresa" type="text" value="<?= $val('empresa') ?>" required><?= $msg('empresa') ?></div>
-          <div class="campo"><label for="cargo">Cargo</label><input id="cargo" name="cargo" type="text" value="<?= $val('cargo') ?>"></div>
-          <div class="campo<?= $err('email') ?>"><label for="email">Correo *</label><input id="email" name="email" type="email" value="<?= $val('email') ?>" required><?= $msg('email') ?></div>
-          <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" value="<?= $val('telefono') ?>"></div>
-          <div class="campo"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" value="<?= $val('whatsapp') ?>"></div>
-        </div>
-        <div class="campo<?= $err('material_texto') ?>">
-          <label for="material_texto">Mineral o material que ofreces *</label>
-          <input id="material_texto" name="material_texto" type="text" value="<?= $val('material_texto') ?>" placeholder="Ej. bentonita sódica, caolín cerámico, concentrado de cobre" required>
-          <?= $msg('material_texto') ?>
-        </div>
-        <div class="fila-campos">
-          <div class="campo<?= $err('destino') ?>"><label for="destino">Ubicación de mina/planta *</label><input id="destino" name="destino" type="text" value="<?= $val('destino') ?>" placeholder="Municipio, estado" required><?= $msg('destino') ?></div>
-          <div class="campo"><label for="volumen">Capacidad mensual</label><input id="volumen" name="volumen" type="text" value="<?= $val('volumen') ?>" placeholder="Ej. 2,000 t/mes"></div>
-          <div class="campo"><label for="especificaciones">Especificaciones</label><textarea id="especificaciones" name="especificaciones" rows="2" placeholder="Leyes, granulometría, humedad, presentación"><?= $val('especificaciones') ?></textarea></div>
-          <div class="campo"><label for="unidad">Documentación disponible</label><select id="unidad" name="unidad">
-            <option value="">Selecciona…</option>
-            <?php foreach (['Análisis de laboratorio', 'Permisos y concesiones', 'Certificado de calidad', 'Pedimentos de importación', 'Ninguna por ahora'] as $d): ?>
-              <option value="<?= $d ?>" <?= ($old['unidad'] ?? '') === $d ? 'selected' : '' ?>><?= $d ?></option>
-            <?php endforeach; ?></select>
-          </div>
-        </div>
-        <div class="campo campo--completo<?= $err('mensaje') ?>">
-          <label for="mensaje">Cuéntanos de tu operación *</label>
-          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Tipo de yacimiento, proceso, clientes actuales, condiciones de entrega." required><?= $val('mensaje') ?></textarea>
-          <?= $msg('mensaje') ?>
-        </div>
-        <div class="consentimiento">
-          <label class="check<?= $err('consentimiento') ?>"><input type="checkbox" name="consentimiento" value="1" <?= !empty($old['consentimiento']) ? 'checked' : '' ?> required><span>Acepto el <a href="<?= url('/aviso-de-privacidad') ?>" target="_blank" rel="noopener">aviso de privacidad</a>. *</span></label>
-          <?= $msg('consentimiento') ?>
-        </div>
-        <button class="boton boton--primario boton--lg" type="submit">Enviar oferta <?= icon('arrow-right') ?></button>
-      </form>
+      <?php
+      $formAccion = url('/soy-proveedor');
+      $formBoton = 'Enviar oferta';
+      $formId = 'form-soy-proveedor';
+      $formCompacto = false;
+      require APP_BASE . '/app/Views/partials/proveedor-form.php';
+      ?>
     </div>
   </div>
 </section>

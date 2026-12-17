@@ -35,9 +35,17 @@ $claves = App\Models\Material::propiedadesClave(array_column($resultado['items']
       </div>
     <?php else: ?>
       <div class="grid grid--3">
-        <?php foreach ($resultado['items'] as $material): $clavesMaterial = $claves[(int) $material['id']] ?? []; $claves = $clavesMaterial; require APP_BASE . '/app/Views/partials/material-card.php'; endforeach; ?>
+        <?php foreach ($resultado['items'] as $material): $claves = $mapaClaves[(int) $material['id']] ?? []; require APP_BASE . '/app/Views/partials/material-card.php'; endforeach; ?>
       </div>
       <?php $pagina = $resultado['pagina']; $paginas = $resultado['paginas']; require APP_BASE . '/app/Views/partials/paginacion.php'; ?>
     <?php endif; ?>
+
+    <div class="directorio-cta" style="margin-top:2rem">
+      <div>
+        <strong>¿Compras minerales para <?= e($industria['nombre']) ?>?</strong>
+        <span>Registra tu requerimiento y te conectamos con proveedores de esta industria.</span>
+      </div>
+      <a class="boton boton--primario boton--sm" href="<?= e($registroUrl ?? url('/soy-comprador')) ?>"><?= icon('file-text') ?> Registrar requerimiento</a>
+    </div>
   </div>
 </section>

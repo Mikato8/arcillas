@@ -1,6 +1,6 @@
 <?php
 /** Catálogo / buscador de materiales. */
-$claves = App\Models\Material::propiedadesClave(array_column($resultado['items'], 'id'));
+$mapaClaves = App\Models\Material::propiedadesClave(array_column($resultado['items'], 'id'));
 $activos = [];
 if (($filtros['q'] ?? '') !== '') {
     $activos[] = ['q', 'Buscar: “' . $filtros['q'] . '”'];
@@ -138,7 +138,7 @@ foreach (['al2o3_min' => 'Al₂O₃ ≥', 'fe2o3_max' => 'Fe₂O₃ ≤', 'blanc
         <?php else: ?>
           <div class="grid grid--3">
             <?php foreach ($resultado['items'] as $material): ?>
-              <?php $clavesMaterial = $claves[(int) $material['id']] ?? []; $claves = $clavesMaterial; $mostrarComparar = true; ?>
+              <?php $claves = $mapaClaves[(int) $material['id']] ?? []; $mostrarComparar = true; ?>
               <?php require APP_BASE . '/app/Views/partials/material-card.php'; ?>
             <?php endforeach; ?>
           </div>

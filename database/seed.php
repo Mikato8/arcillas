@@ -580,7 +580,8 @@ final class Seeder
     private function verificarEsquema(): bool
     {
         $requeridas = ['users', 'settings', 'industries', 'categories', 'suppliers',
-            'materials', 'material_properties', 'material_industries', 'material_suppliers'];
+            'materials', 'material_properties', 'material_industries', 'material_suppliers',
+            'supplier_accounts', 'ad_plans', 'ad_subscriptions', 'advertisements'];
         $existentes = $this->pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
         $faltan = array_values(array_diff($requeridas, array_map('strval', $existentes)));
         if ($faltan !== []) {
@@ -679,6 +680,194 @@ final class Seeder
         } else {
             $this->contar('usuarios', 'conservado');
         }
+
+        $this->sembrarMarketplace();
+    }
+
+    /**
+     * Planes de anuncios, anuncios demo y textos de operación del marketplace.
+     * Idempotente: identifica planes por slug y anuncios por `fuente` + título.
+     */
+    private function sembrarMarketplace(): void
+    {
+        $planes = [
+            [
+                // Modo lanzamiento: todo gratis y con las funciones del antiguo plan Básico.
+                'slug' => 'gratis', 'nombre' => 'Gratis', 'precio' => 0, 'duracion_dias' => 90,
+                'max_anuncios' => 5, 'max_destacados' => 1, 'prioridad' => 0, 'mostrar_whatsapp' => 1,
+                'descripcion' => 'Plan de lanzamiento: publica gratis hasta 5 anuncios activos, con 1 destacado y WhatsApp directo.',
+                'incluye' => '5 anuncios · 1 destacado · 90 días · WhatsApp directo · Moderación incluida',
+                'orden' => 1, 'es_demo' => 1, 'activo' => 1,
+            ],
+            [
+                // Plan de pago conservado para cuando termine el lanzamiento (inactivo).
+                'slug' => 'basico', 'nombre' => 'Básico', 'precio' => 499, 'duracion_dias' => 90,
+                'max_anuncios' => 5, 'max_destacados' => 1, 'prioridad' => 1, 'mostrar_whatsapp' => 0,
+                'descripcion' => 'Para minas y plantas que quieren presencia constante en el directorio.',
+                'incluye' => '5 anuncios · 1 destacado · Estadísticas del anuncio · Soporte por correo',
+                'orden' => 2, 'es_demo' => 1, 'activo' => 0,
+            ],
+            [
+                'slug' => 'destacado', 'nombre' => 'Destacado', 'precio' => 1299, 'duracion_dias' => 90,
+                'max_anuncios' => 15, 'max_destacados' => 3, 'prioridad' => 2, 'mostrar_whatsapp' => 1,
+                'descripcion' => 'Máxima visibilidad: primero en el listado, WhatsApp directo y más anuncios.',
+                'incluye' => '15 anuncios · 3 destacados · Prioridad en búsqueda · WhatsApp directo · Soporte prioritario',
+                'orden' => 3, 'es_demo' => 1, 'activo' => 0,
+            ],
+        ];
+        $idsPlanes = [];
+        foreach ($planes as $plan) {
+            $stmt = $this->pdo->prepare('SELECT id FROM ad_plans WHERE slug = ? LIMIT 1');
+            $stmt->execute([$plan['slug']]);
+            $id = $stmt->fetchColumn();
+            $datos = [
+                'nombre'           => $plan['nombre'],
+                'descripcion'      => $plan['descripcion'],
+                'precio'           => $plan['precio'],
+                'moneda'           => 'MXN',
+                'duracion_dias'    => $plan['duracion_dias'],
+                'max_anuncios'     => $plan['max_anuncios'],
+                'max_destacados'   => $plan['max_destacados'],
+                'prioridad'        => $plan['prioridad'],
+                'mostrar_whatsapp' => $plan['mostrar_whatsapp'],
+                'incluye'          => $plan['incluye'],
+                'orden'            => $plan['orden'],
+                'activo'           => $plan['activo'] ?? 1,
+                'es_demo'          => $plan['es_demo'],
+            ];
+            if ($id === false) {
+                $columnas = array_keys(['slug' => $plan['slug']] + $datos);
+                $sql = 'INSERT INTO ad_plans (`' . implode('`, `', $columnas) . '`) VALUES ('
+                    . implode(', ', array_map(static fn (string $c): string => ':' . $c, $columnas)) . ')';
+                $this->pdo->prepare($sql)->execute(['slug' => $plan['slug']] + $datos);
+                $id = (int) $this->pdo->lastInsertId();
+                $this->contar('planes', 'insertado');
+            } elseif ($this->force) {
+                $sets = implode(', ', array_map(static fn (string $c): string => "`{$c}` = :{$c}", array_keys($datos)));
+                $this->pdo->prepare("UPDATE ad_plans SET {$sets} WHERE id = :__id")->execute($datos + ['__id' => (int) $id]);
+                $this->contar('planes', 'actualizado');
+            } else {
+                $this->contar('planes', 'conservado');
+            }
+            $idsPlanes[$plan['slug']] = (int) $id;
+        }
+
+        $materiales = $this->pdo->query(
+            'SELECT m.id, m.nombre, m.slug, m.resumen, m.descripcion, m.category_id,
+                    m.disponibilidad, m.precio_ref, m.moneda, m.unidad, m.presentacion,
+                    c.slug AS categoria_slug, c.nombre AS categoria_nombre,
+                    s.id AS supplier_id, s.nombre AS supplier_nombre, s.estado AS supplier_estado,
+                    s.ciudad AS supplier_ciudad, s.tipo AS supplier_tipo
+             FROM materials m
+             INNER JOIN categories c ON c.id = m.category_id
+             INNER JOIN material_suppliers ms ON ms.material_id = m.id AND ms.es_principal = 1
+             INNER JOIN suppliers s ON s.id = ms.supplier_id
+             WHERE m.es_demo = 1
+             ORDER BY m.destacado DESC, m.id ASC
+             LIMIT 9'
+        )->fetchAll(PDO::FETCH_ASSOC);
+
+        $estados = ['publicado', 'publicado', 'publicado', 'publicado', 'publicado', 'publicado', 'pendiente', 'pendiente', 'pausado'];
+        $planesDemo = ['gratis', 'gratis', 'basico', 'basico', 'basico', 'destacado', 'destacado', 'gratis', 'gratis'];
+
+        foreach ($materiales as $i => $m) {
+            $titulo = 'Oferta de ' . $m['nombre'] . ' para entrega';
+            $fuente = 'seed:demo';
+            $stmt = $this->pdo->prepare('SELECT id FROM advertisements WHERE fuente = ? AND titulo = ? LIMIT 1');
+            $stmt->execute([$fuente, $titulo]);
+            if ($stmt->fetchColumn() !== false) {
+                $this->contar('anuncios', 'conservado');
+                continue;
+            }
+            $planSlug = $planesDemo[$i] ?? 'gratis';
+            $planId = $idsPlanes[$planSlug] ?? null;
+            $estado = $estados[$i] ?? 'pendiente';
+            $publicadoEn = $estado === 'publicado' ? date('Y-m-d H:i:s', strtotime('-' . ($i + 1) . ' days')) : null;
+            $expiraEn = $estado === 'publicado' ? date('Y-m-d H:i:s', strtotime('+' . (90 - $i) . ' days')) : null;
+            $slug = $this->slugify($titulo) . '-' . $m['id'];
+            $resumen = trim(mb_substr(
+                $m['nombre'] . ' de ' . $m['supplier_nombre'] . ' en ' . ($m['supplier_estado'] ?: 'México')
+                . '. ' . $m['resumen'],
+                0,
+                320
+            ));
+            $descripcion = trim((string) $m['descripcion']) . "\n\n"
+                . 'Disponibilidad: ' . $m['disponibilidad'] . '. Presentación: ' . ($m['presentacion'] ?: 'a convenir') . ".\n"
+                . 'Datos de demostración del catálogo inicial: sustituir por la oferta real de la mina antes de operar comercialmente.';
+
+            $this->pdo->prepare(
+                'INSERT INTO advertisements
+                 (supplier_id, account_id, plan_id, tipo, titulo, slug, resumen, descripcion,
+                  categoria_id, material_id, material_texto, cantidad, unidad, precio, moneda, incoterm,
+                  disponibilidad, estado_ubicacion, ciudad, mostrar_whatsapp, estado, destacado,
+                  fuente, vistas, clics_contacto, es_demo, publicado_en, expira_en)
+                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
+            )->execute([
+                (int) $m['supplier_id'], null, $planId, 'oferta', $titulo, $slug, $resumen, $descripcion,
+                (int) $m['category_id'], (int) $m['id'], $m['nombre'], '500', $m['unidad'],
+                $m['precio_ref'], $m['moneda'], 'En planta', $m['disponibilidad'],
+                $m['supplier_estado'], $m['supplier_ciudad'], $planSlug === 'destacado' ? 1 : 0,
+                $estado, $planSlug === 'destacado' && $estado === 'publicado' ? 1 : 0,
+                $fuente, 80 + $i * 37, 2 + $i, 1, $publicadoEn, $expiraEn,
+            ]);
+            $this->contar('anuncios', 'insertado');
+        }
+
+        // Requerimiento demo del lado comprador (publicado por el broker).
+        $brokerId = $this->pdo->query("SELECT id FROM suppliers WHERE tipo = 'broker' ORDER BY id ASC LIMIT 1")->fetchColumn();
+        if ($brokerId !== false) {
+            $tituloReq = 'Requerimiento: caolín cerámico Al₂O₃ ≥ 36 %, 200 t/mes';
+            $stmt = $this->pdo->prepare('SELECT id FROM advertisements WHERE fuente = ? AND titulo = ? LIMIT 1');
+            $stmt->execute(['seed:requerimiento', $tituloReq]);
+            if ($stmt->fetchColumn() === false) {
+                $categoriaId = (int) ($this->idsCategorias['caolin'] ?? 0);
+                $this->pdo->prepare(
+                    'INSERT INTO advertisements
+                     (supplier_id, account_id, plan_id, tipo, titulo, slug, resumen, descripcion,
+                      categoria_id, material_texto, cantidad, unidad, moneda, disponibilidad, estado_ubicacion,
+                      contacto_nombre, contacto_email, contacto_telefono, estado, destacado, fuente,
+                      vistas, clics_contacto, es_demo, publicado_en, expira_en)
+                     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
+                )->execute([
+                    (int) $brokerId, null, null, 'requerimiento', $tituloReq,
+                    'requerimiento-caolin-ceramico-al2o3-36', 
+                    'Comprador industrial busca caolín cerámico con Al₂O₃ ≥ 36 %, Fe₂O₃ ≤ 1 %, blancura ≥ 85 % y entrega mensual de 200 t en Guanajuato.',
+                    'Requerimiento de demostración publicado por Arcillas MX para mostrar el flujo comprador→proveedor. Los proveedores interesados pueden responder desde la ficha; el equipo comercial canaliza la cotización.',
+                    $categoriaId > 0 ? $categoriaId : null, 'caolín cerámico', '200', 'tonelada', 'MXN', 'programada', 'Guanajuato',
+                    'Equipo comercial Arcillas MX', 'contacto@arcillas.mx', null, 'publicado', 0, 'seed:requerimiento',
+                    64, 1, 1, date('Y-m-d H:i:s', strtotime('-2 days')), date('Y-m-d H:i:s', strtotime('+88 days')),
+                ]);
+                $this->contar('anuncios', 'insertado');
+            } else {
+                $this->contar('anuncios', 'conservado');
+            }
+        }
+
+        $settingsMarketplace = [
+            ['pago_instrucciones', "Transferencia o depósito a nombre de Arcillas MX.\nSolicita la CLABE y los datos de facturación por WhatsApp o correo a contacto@arcillas.mx.\nEnvía tu comprobante con el nombre de la empresa y el plan elegido. Activamos el plan el mismo día hábil.", 'marketplace', 'Instrucciones de pago de planes', 'textarea'],
+            ['anuncios_nota', 'Los anuncios son publicados por proveedores y pasan por moderación. Arcillas MX no garantiza especificaciones, existencias ni precios: solicita muestra y documentación antes de comprar.', 'marketplace', 'Nota legal en fichas de anuncio', 'textarea'],
+            ['anuncios_publicacion', 'Para publicar, crea tu cuenta de proveedor, completa el perfil de tu empresa y envía tu primer anuncio a revisión.', 'marketplace', 'Texto de publicación', 'textarea'],
+            ['marketplace_gratis', '1', 'marketplace', 'Marketplace gratuito (lanzamiento)', 'booleano'],
+        ];
+        foreach ($settingsMarketplace as $s) {
+            $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM settings WHERE clave = ?');
+            $stmt->execute([$s[0]]);
+            if ((int) $stmt->fetchColumn() === 0) {
+                $this->pdo->prepare('INSERT INTO settings (clave, valor, grupo, etiqueta, tipo) VALUES (?,?,?,?,?)')
+                    ->execute($s);
+                $this->contar('settings', 'insertado');
+            } else {
+                $this->contar('settings', 'conservado');
+            }
+        }
+    }
+
+    /** Slug local para el seeder (no depende de helpers.php). */
+    private function slugify(string $texto): string
+    {
+        $texto = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $texto) ?: $texto;
+        $texto = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $texto) ?? '');
+        return trim($texto, '-');
     }
 
     /** @param array<string,mixed> $m */
@@ -817,7 +1006,7 @@ final class Seeder
     {
         echo "\n══ Resumen de la siembra ══\n";
         $entidades = ['industrias', 'categorias', 'proveedores', 'materiales', 'propiedades',
-            'relaciones_industria', 'relaciones_proveedor', 'settings', 'usuarios'];
+            'relaciones_industria', 'relaciones_proveedor', 'settings', 'usuarios', 'planes', 'anuncios'];
         foreach ($entidades as $e) {
             $ins = $this->stats["{$e}.insertado"] ?? 0;
             $act = $this->stats["{$e}.actualizado"] ?? 0;
@@ -826,7 +1015,8 @@ final class Seeder
         }
         echo "\n  Conteos actuales en la base de datos:\n";
         foreach (['users', 'settings', 'industries', 'categories', 'suppliers', 'materials',
-                     'material_properties', 'material_industries', 'material_suppliers'] as $tabla) {
+                     'material_properties', 'material_industries', 'material_suppliers',
+                     'ad_plans', 'ad_subscriptions', 'advertisements'] as $tabla) {
             $n = (int) $this->pdo->query("SELECT COUNT(*) FROM {$tabla}")->fetchColumn();
             printf("    %-24s %d\n", $tabla, $n);
         }

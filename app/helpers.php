@@ -332,6 +332,11 @@ if (!function_exists('icon')) {
             'globe'        => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z"/>',
             'chart'        => '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5"/><path d="M13 16V7"/><path d="M18 16v-8"/>',
             'facebook'     => '<path d="M15 21v-7h2.6l.4-3H15V9.2c0-.9.3-1.2 1.2-1.2H18V5.2c-.3 0-1.3-.2-2.4-.2-2.3 0-3.6 1.3-3.6 3.9V11H9v3h3v7"/>',
+            'megaphone'    => '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M14 8a4 4 0 0 1 0 8"/><path d="M17 5a7.5 7.5 0 0 1 0 14"/>',
+            'tag'          => '<path d="M3 12V4h8l9 9-8 8-9-9Z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+            'inbox'        => '<path d="M4 4h16v16H4V4Z"/><path d="M4 13h4l2 3h4l2-3h4"/>',
+            'credit-card'  => '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19"/><path d="M6 14.5h4"/>',
+            'map'          => '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15"/><path d="M15 6v15"/>',
         ];
         $path = $icons[$name] ?? $icons['info'];
         return '<svg class="icon ' . e($class) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $path . '</svg>';
@@ -422,10 +427,251 @@ if (!function_exists('ocultar_whatsapp_flotante')) {
             return false;
         }
         $ruta = \App\Core\Request::path();
-        if (preg_match('#^/(calculadoras|contacto|soy-comprador|soy-proveedor|solicitud|admin)#', $ruta) === 1) {
+        if (preg_match('#^/(calculadoras|contacto|soy-comprador|soy-proveedor|solicitud|anunciate|proveedor|admin)#', $ruta) === 1) {
             return true;
         }
-        // Ficha de material: la barra fija ya ofrece cotizar/muestra.
-        return preg_match('#^/materiales/[^/]+$#', $ruta) === 1;
+        // Fichas con formulario o barra fija: el CTA ya está en la página.
+        return preg_match('#^/(materiales|anuncios)/[^/]+$#', $ruta) === 1;
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// Marketplace de anuncios
+// ─────────────────────────────────────────────────────────────────────
+
+if (!function_exists('anuncio_estado_label')) {
+    function anuncio_estado_label(string $estado): string
+    {
+        return [
+            'borrador'   => 'Borrador',
+            'pendiente'  => 'En revisión',
+            'publicado'  => 'Publicado',
+            'rechazado'  => 'Rechazado',
+            'pausado'    => 'Pausado',
+            'vencido'    => 'Vencido',
+        ][$estado] ?? ucfirst($estado);
+    }
+}
+
+if (!function_exists('badge_anuncio_estado')) {
+    function badge_anuncio_estado(string $estado): string
+    {
+        $tono = [
+            'borrador'  => 'ghost',
+            'pendiente' => 'warn',
+            'publicado' => 'ok',
+            'rechazado' => 'danger',
+            'pausado'   => 'info',
+            'vencido'   => 'ghost',
+        ][$estado] ?? 'ghost';
+        return '<span class="badge badge--' . $tono . '">' . e(anuncio_estado_label($estado)) . '</span>';
+    }
+}
+
+if (!function_exists('badge_anuncio_tipo')) {
+    function badge_anuncio_tipo(string $tipo): string
+    {
+        return $tipo === 'requerimiento'
+            ? '<span class="badge badge--accent">' . icon('file-text') . ' Requerimiento</span>'
+            : '<span class="badge badge--tierra">' . icon('tag') . ' Oferta</span>';
+    }
+}
+
+if (!function_exists('anuncio_imagen')) {
+    /** Imagen del anuncio: URL propia o arte generado por categoría. */
+    function anuncio_imagen(array $anuncio): string
+    {
+        $imagen = trim((string) ($anuncio['imagen'] ?? ''));
+        if ($imagen !== '' && preg_match('#^https?://#i', $imagen) === 1) {
+            return $imagen;
+        }
+        // Sin foto propia: arte de la zona geográfica del anuncio.
+        return zona_imagen(zona_de_anuncio($anuncio));
+    }
+}
+
+if (!function_exists('plan_precio_label')) {
+    /** Precio del plan en una línea: "Gratis" o "$ 1,299 MXN / 90 días". */
+    function plan_precio_label(array $plan): string
+    {
+        $precio = (float) ($plan['precio'] ?? 0);
+        if ($precio <= 0) {
+            return 'Gratis';
+        }
+        $unidad = ((int) ($plan['duracion_dias'] ?? 30) === 30) ? 'mes' : (int) $plan['duracion_dias'] . ' días';
+        return money($precio, (string) ($plan['moneda'] ?? 'MXN')) . ' / ' . $unidad;
+    }
+}
+
+if (!function_exists('anuncio_disponibilidad_label')) {
+    function anuncio_disponibilidad_label(?string $valor): string
+    {
+        return [
+            'inmediata'   => 'Disponible de inmediato',
+            'programada'  => 'Entrega programada',
+            'bajo_pedido' => 'Bajo pedido',
+            'agotado'     => 'Agotado',
+        ][$valor ?? ''] ?? ucfirst((string) $valor);
+    }
+}
+
+if (!function_exists('anuncio_whatsapp_visible')) {
+    /** El WhatsApp directo solo se muestra en planes que lo incluyen. */
+    function anuncio_whatsapp_visible(array $anuncio): bool
+    {
+        return (int) ($anuncio['mostrar_whatsapp'] ?? 0) === 1
+            && trim((string) ($anuncio['proveedor_telefono'] ?? '')) !== '';
+    }
+}
+
+
+// ─────────────────────────────────────────────────────────────────────
+// Zonas geográficas del marketplace
+// ─────────────────────────────────────────────────────────────────────
+
+if (!function_exists('zonas_geograficas')) {
+    /** @return array<string,array<string,mixed>> Zonas configuradas (sin "otras"). */
+    function zonas_geograficas(): array
+    {
+        static $zonas = null;
+        if ($zonas === null) {
+            $datos = require APP_BASE . '/config/zonas.php';
+            $zonas = is_array($datos['zonas'] ?? null) ? $datos['zonas'] : [];
+        }
+        return $zonas;
+    }
+}
+
+if (!function_exists('zona_otras')) {
+    /** @return array<string,mixed> Zona de respaldo para estados no reconocidos. */
+    function zona_otras(): array
+    {
+        return [
+            'nombre'      => 'Otras regiones',
+            'slug'        => 'otras',
+            'resumen'     => 'Anuncios de otras regiones de México y del extranjero.',
+            'descripcion' => 'Ofertas cuya ubicación no coincide con las zonas mineras principales o proviene de otro país.',
+            'estados'     => [],
+            'imagen'      => 'otras.svg',
+            'color'       => '#8D8576',
+            'materiales'  => [],
+        ];
+    }
+}
+
+if (!function_exists('zona_por_slug')) {
+    /** @return array<string,mixed>|null */
+    function zona_por_slug(string $slug): ?array
+    {
+        $slug = trim($slug);
+        if ($slug === '') {
+            return null;
+        }
+        $zonas = zonas_geograficas();
+        if (isset($zonas[$slug])) {
+            return $zonas[$slug];
+        }
+        return $slug === 'otras' ? zona_otras() : null;
+    }
+}
+
+if (!function_exists('normalizar_region')) {
+    /** Normaliza un nombre de estado para comparaciones sin acentos ni mayúsculas. */
+    function normalizar_region(?string $texto): string
+    {
+        $texto = mb_strtolower(trim((string) $texto), 'UTF-8');
+        $texto = strtr($texto, [
+            'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n',
+            'à' => 'a', 'è' => 'e', 'ì' => 'i', 'ò' => 'o', 'ù' => 'u', 'â' => 'a', 'ê' => 'e',
+            'î' => 'i', 'ô' => 'o', 'û' => 'u', 'ç' => 'c',
+        ]);
+        $texto = preg_replace('/[^a-z0-9]+/', ' ', $texto) ?? '';
+        return trim(preg_replace('/\s+/', ' ', $texto) ?? '');
+    }
+}
+
+if (!function_exists('zona_por_estado')) {
+    /**
+     * Zona a la que pertenece un estado (o "otras").
+     *
+     * @return array<string,mixed>
+     */
+    function zona_por_estado(?string $estado): array
+    {
+        $buscado = normalizar_region($estado);
+        if ($buscado !== '') {
+            foreach (zonas_geograficas() as $slug => $zona) {
+                foreach ($zona['estados'] as $nombre) {
+                    if (normalizar_region($nombre) === $buscado) {
+                        return $zona + ['slug' => $slug];
+                    }
+                }
+            }
+        }
+        return zona_otras();
+    }
+}
+
+if (!function_exists('zona_de_anuncio')) {
+    /** @param array<string,mixed> $anuncio @return array<string,mixed> */
+    function zona_de_anuncio(array $anuncio): array
+    {
+        return zona_por_estado($anuncio['estado_ubicacion'] ?? null);
+    }
+}
+
+if (!function_exists('estados_mexico')) {
+    /** @return array<int,string> Entidades federativas + "Otro país". */
+    function estados_mexico(): array
+    {
+        static $estados = [
+            'Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche', 'Chiapas',
+            'Chihuahua', 'Ciudad de México', 'Coahuila', 'Colima', 'Durango', 'Estado de México',
+            'Guanajuato', 'Guerrero', 'Hidalgo', 'Jalisco', 'Michoacán', 'Morelos', 'Nayarit',
+            'Nuevo León', 'Oaxaca', 'Puebla', 'Querétaro', 'Quintana Roo', 'San Luis Potosí',
+            'Sinaloa', 'Sonora', 'Tabasco', 'Tamaulipas', 'Tlaxcala', 'Veracruz', 'Yucatán',
+            'Zacatecas', 'Otro país',
+        ];
+        return $estados;
+    }
+}
+
+if (!function_exists('zona_imagen')) {
+    /** URL del arte de la zona. @param array<string,mixed>|string $zona */
+    function zona_imagen(array|string $zona): string
+    {
+        $archivo = is_array($zona) ? (string) ($zona['imagen'] ?? '') : $zona;
+        if ($archivo === '' || !preg_match('/^[a-z0-9-]+\.svg$/', $archivo)) {
+            $archivo = 'otras.svg';
+        }
+        return url('/assets/img/zonas/' . $archivo);
+    }
+}
+
+if (!function_exists('zonas_con_conteos')) {
+    /**
+     * Zonas configuradas con conteo de anuncios publicados y total.
+     *
+     * @param array<string,int> $conteos slug => total
+     * @return array<int,array<string,mixed>>
+     */
+    function zonas_con_conteos(array $conteos): array
+    {
+        $salida = [];
+        foreach (zonas_geograficas() as $slug => $zona) {
+            $salida[] = $zona + ['slug' => $slug, 'total' => (int) ($conteos[$slug] ?? 0)];
+        }
+        if (!empty($conteos['otras'])) {
+            $salida[] = zona_otras() + ['total' => (int) $conteos['otras']];
+        }
+        return $salida;
+    }
+}
+
+if (!function_exists('marketplace_gratis')) {
+    /** true mientras el marketplace esté en modo gratuito (lanzamiento). */
+    function marketplace_gratis(): bool
+    {
+        return (string) setting('marketplace_gratis', '1') === '1';
     }
 }

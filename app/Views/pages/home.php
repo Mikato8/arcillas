@@ -4,16 +4,16 @@ $heroTitulo = (string) setting('hero_titulo', '');
 $heroSub = (string) setting('hero_subtitulo', '');
 $calc = calculadoras_disponibles();
 ?>
-<section class="hero">
+<section class="hero hero--largo">
   <div class="contenedor hero__interior">
     <div>
-      <span class="hero__etiqueta"><span class="punto"></span> Broker técnico de minerales · México</span>
-      <h1><?= $heroTitulo !== '' ? e($heroTitulo) : 'Arcillas y minerales no ferrosos, con la <em>ficha técnica resuelta</em>.' ?></h1>
-      <p class="hero__bajada"><?= $heroSub !== '' ? e($heroSub) : 'Del requerimiento a la entrega: comparamos composición, granulometría y disponibilidad de proveedores verificados, y calculamos la dosificación o el balance que tu proceso necesita.' ?></p>
+      <span class="hero__etiqueta"><span class="punto"></span> Directorio técnico e intermediario · México</span>
+      <h1><?= $heroTitulo !== '' ? e($heroTitulo) : 'El directorio técnico e intermediario que te consigue el mineral con la <em>especificación correcta</em> y un proveedor validado.' ?></h1>
+      <p class="hero__bajada"><?= $heroSub !== '' ? e($heroSub) : 'Del requerimiento a la entrega: comparamos composición, granulometría y disponibilidad de proveedores validados, y calculamos la dosificación o el balance que tu proceso necesita.' ?></p>
 
       <form class="buscador-hero" action="<?= url('/materiales') ?>" method="get" role="search">
         <label class="oculto" for="q-hero">Buscar mineral</label>
-        <input id="q-hero" type="search" name="q" placeholder="Ej. caolín cerámico, bentonita…" autocomplete="off">
+        <input id="q-hero" type="search" name="q" placeholder="Ej. caolín, bentonita…" autocomplete="off">
         <label class="oculto" for="cat-hero">Categoría</label>
         <select id="cat-hero" name="categoria">
           <option value="">Todas las categorías</option>
@@ -95,6 +95,58 @@ $calc = calculadoras_disponibles();
         $claves = $clavesDestacados[(int) $material['id']] ?? [];
         require APP_BASE . '/app/Views/partials/material-card.php';
         ?>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion--ajustada">
+  <div class="contenedor">
+    <div class="encabezado-seccion">
+      <div class="encabezado-seccion__texto">
+        <span class="eyebrow">Marketplace de minerales</span>
+        <h2>Anuncios de minas y compradores</h2>
+        <p>Ofertas de proveedores y requerimientos activos. Publica tu anuncio o contacta directo al proveedor.</p>
+      </div>
+      <div class="fila">
+        <a class="boton boton--primario" href="<?= url('/anunciate') ?>"><?= icon('megaphone') ?> Publicar anuncio</a>
+        <a class="boton boton--contorno" href="<?= url('/anuncios') ?>">Ver todos <?= icon('arrow-right') ?></a>
+      </div>
+    </div>
+    <?php if (($anuncios ?? []) !== []): ?>
+      <div class="grid grid--4">
+        <?php foreach ($anuncios as $anuncio): ?>
+          <?php require APP_BASE . '/app/Views/partials/anuncio-card.php'; ?>
+        <?php endforeach; ?>
+      </div>
+    <?php else: ?>
+      <div class="tarjeta" style="padding:2rem;text-align:center">
+        <p class="texto-muted sin-margen">Muy pronto verás aquí las ofertas de minas y proveedores. <a href="<?= url('/anunciate') ?>">Publica la primera</a>.</p>
+      </div>
+    <?php endif; ?>
+  </div>
+</section>
+
+<section class="seccion seccion--ajustada seccion--papel">
+  <div class="contenedor">
+    <div class="encabezado-seccion">
+      <div class="encabezado-seccion__texto">
+        <span class="eyebrow">Cobertura geográfica</span>
+        <h2>Minerales por zona geográfica</h2>
+        <p>Encuentra proveedores y ofertas por región: cada zona tiene sus materiales, logística y compradores.</p>
+      </div>
+      <a class="enlace-flecha" href="<?= url('/zonas') ?>">Ver zonas <?= icon('arrow-right') ?></a>
+    </div>
+    <div class="grid grid--3 zonas-home">
+      <?php foreach (($zonas ?? []) as $zonaHome): ?>
+        <a class="tarjeta zona-home-card" href="<?= url('/zonas/' . $zonaHome['slug']) ?>">
+          <img src="<?= e(zona_imagen($zonaHome)) ?>" alt="Paisaje referencial de <?= e($zonaHome['nombre']) ?>" loading="lazy" width="480" height="240">
+          <div class="zona-home-card__texto">
+            <strong><?= e($zonaHome['nombre']) ?></strong>
+            <span class="texto-pequeno texto-muted"><?= (int) ($zonaHome['total'] ?? 0) ?> anuncios</span>
+          </div>
+          <?= icon('arrow-right') ?>
+        </a>
       <?php endforeach; ?>
     </div>
   </div>

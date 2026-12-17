@@ -23,6 +23,15 @@ $anio = date('Y');
           <li><a href="<?= url('/materiales') ?>">Todos los materiales</a></li>
           <li><a href="<?= url('/industrias') ?>">Por industria</a></li>
           <li><a href="<?= url('/proveedores') ?>">Proveedores</a></li>
+          <li><a href="<?= url('/anuncios') ?>">Anuncios</a></li>
+          <li><a href="<?= url('/zonas') ?>">Zonas geográficas</a></li>
+          <li><a href="<?= url('/publicar') ?>">Publicar gratis</a></li>
+          <?php if (marketplace_gratis()): ?>
+            <li><a href="<?= url('/apoyar') ?>">Apoyar el proyecto</a></li>
+          <?php else: ?>
+            <li><a href="<?= url('/anunciate') ?>">Planes y precios</a></li>
+          <?php endif; ?>
+          <li><a href="<?= url('/proveedor/login') ?>">Portal de proveedores</a></li>
           <li><a href="<?= url('/comparar') ?>">Comparar materiales</a></li>
           <li><a href="<?= url('/soy-comprador') ?>">Soy comprador</a></li>
           <li><a href="<?= url('/soy-proveedor') ?>">Soy proveedor</a></li>

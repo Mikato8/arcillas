@@ -4,6 +4,32 @@
   <div class="admin-tarjeta"><span>Leads nuevos</span><strong><?= num($leads['nuevos']) ?></strong><small><?= num($leads['hoy']) ?> hoy · <?= num($leads['mes']) ?> en 30 días</small></div>
   <div class="admin-tarjeta"><span>Cálculos (30 d)</span><strong><?= num($stats['calculos']) ?></strong><small><?= num($stats['busquedas']) ?> búsquedas internas</small></div>
   <div class="admin-tarjeta"><span>Proveedores</span><strong><?= num($stats['proveedores']) ?></strong><small><?= num($stats['categorias']) ?> categorías activas</small></div>
+  <div class="admin-tarjeta"><span>Anuncios</span><strong><?= num($marketplace['publicados']) ?></strong><small><?= num($marketplace['pendientes']) ?> en revisión · <?= num($marketplace['destacados']) ?> destacados</small></div>
+  <div class="admin-tarjeta"><span>Planes por cobrar</span><strong><?= num($marketplace['suscripciones_pendientes']) ?></strong><small><?= num($marketplace['leads']) ?> contactos de anuncios</small></div>
+</div>
+
+<div class="admin-panel" style="margin-top:1.2rem">
+  <div class="fila fila--separada" style="margin-bottom:.8rem">
+    <h2 style="margin:0">Anuncios en revisión</h2>
+    <a class="enlace-flecha texto-pequeno" href="<?= url('/admin/anuncios?estado=pendiente') ?>">Moderar <?= icon('arrow-right') ?></a>
+  </div>
+  <?php if ($anunciosPendientes === []): ?>
+    <p class="texto-muted texto-pequeno sin-margen">No hay anuncios esperando revisión.</p>
+  <?php else: ?>
+    <table class="tabla-admin">
+      <thead><tr><th>Anuncio</th><th>Proveedor</th><th>Categoría</th><th></th></tr></thead>
+      <tbody>
+      <?php foreach ($anunciosPendientes as $anuncio): ?>
+        <tr>
+          <td><?= e($anuncio['titulo']) ?><br><small class="texto-muted"><?= e(fmt_date($anuncio['creado_en'], 'd/m/Y')) ?></small></td>
+          <td><?= e($anuncio['proveedor_nombre']) ?></td>
+          <td><?= e($anuncio['categoria_nombre'] ?? '—') ?></td>
+          <td><a class="boton boton--contorno boton--sm" href="<?= url('/admin/anuncios?estado=pendiente') ?>">Revisar</a></td>
+        </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table>
+  <?php endif; ?>
 </div>
 
 <div class="admin-grid-2" style="margin-top:1.2rem">

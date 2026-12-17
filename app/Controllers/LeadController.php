@@ -8,9 +8,10 @@ use App\Core\RateLimit;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\Session;
+use App\Models\Industria;
 use App\Models\Lead;
 use App\Models\Material;
-use App\Services\Mailer;
+use App\Services\LeadNotifier;
 
 final class LeadController extends Controller
 {
@@ -105,6 +106,9 @@ final class LeadController extends Controller
             'material'    => $material,
             'items'       => $items,
             'tipoLead'    => $tipo,
+            'industrias'  => Industria::todas(),
+            'industriaSeleccionada' => (string) ($_GET['industria'] ?? ''),
+            'registroEnviado' => !empty($_GET['registro']),
             'old'         => [],
             'errores'     => [],
             'meta'        => [
@@ -161,7 +165,9 @@ final class LeadController extends Controller
             'especificaciones' => $_POST['especificaciones'] ?? '',
             'mensaje'          => $_POST['mensaje'] ?? '',
             'consentimiento'   => $_POST['consentimiento'] ?? 0,
-            'fuente'           => $vista . ($_POST['material_texto'] ? ' · ' . $_POST['material_texto'] : ''),
+            'fuente'           => $vista
+                . (!empty($_POST['industria']) ? ':' . mb_substr((string) $_POST['industria'], 0, 60) : '')
+                . (!empty($_POST['material_texto']) ? ' · ' . mb_substr((string) $_POST['material_texto'], 0, 80) : ''),
             'ip'               => Request::ip(),
             'user_agent'       => Request::userAgent(),
         ];
@@ -184,6 +190,9 @@ final class LeadController extends Controller
                 'titulo'   => 'Revisa tu solicitud',
                 'material' => $material,
                 'tipoLead' => $tipo,
+                'industrias' => Industria::todas(),
+                'industriaSeleccionada' => (string) ($_POST['industria'] ?? ''),
+                'registroEnviado' => false,
                 'old'      => $datos,
                 'errores'  => $errores,
                 'meta'     => [
@@ -207,43 +216,11 @@ final class LeadController extends Controller
         $leadId = Lead::crear($datos, $items);
 
         // Notificación interna + acuse al interesado (fallos no bloquean el guardado).
-        $filas = [
-            'Tipo'         => tipo_lead_label($tipo),
-            'Nombre'       => (string) $datos['nombre'],
-            'Empresa'      => (string) $datos['empresa'],
-            'Cargo'        => (string) $datos['cargo'],
-            'Correo'       => (string) $datos['email'],
-            'Teléfono'     => (string) $datos['telefono'],
-            'WhatsApp'     => (string) $datos['whatsapp'],
-            'Material'     => (string) $datos['material_texto'],
-            'Volumen'      => trim($datos['volumen'] . (is_numeric($datos['volumen']) ? ' ' . $datos['unidad'] : '')),
-            'Destino'      => (string) $datos['destino'],
-            'Frecuencia'   => (string) $datos['frecuencia'],
-            'Especificaciones' => (string) $datos['especificaciones'],
-            'Mensaje'      => (string) $datos['mensaje'],
-            'Lead'         => '#' . $leadId,
-            'IP'           => (string) $datos['ip'],
-        ];
-        $to = (string) \App\Core\Env::get('MAIL_TO', (string) setting('empresa_email', 'contacto@arcillas.mx'));
-        Mailer::enviar(
-            $to,
-            'Nuevo lead de ' . mb_strtolower(tipo_lead_label($tipo)) . ' · ' . (string) ($datos['empresa'] ?: $datos['nombre']) . ' · Arcillas MX',
-            Mailer::plantilla('Nueva solicitud de ' . tipo_lead_label($tipo), 'Se recibió una solicitud desde el sitio web.', $filas, 'Abrir bandeja', url('/admin/leads')),
-            (string) $datos['email'],
-            (string) $datos['nombre']
-        );
-        Mailer::enviar(
-            (string) $datos['email'],
-            'Recibimos tu solicitud · ' . empresa_corto(),
-            Mailer::plantilla(
-                'Gracias, ' . (string) $datos['nombre'],
-                'Recibimos tu solicitud y un especialista te contactará en menos de 24 horas hábiles. Si tu requerimiento es urgente, escríbenos por WhatsApp.',
-                ['Material' => (string) $datos['material_texto'], 'Volumen' => (string) $datos['volumen'], 'Solicitud' => '#' . $leadId],
-                'Escribir por WhatsApp',
-                whatsapp_url('Hola, envié la solicitud #' . $leadId . ' desde arcillas.mx')
-            )
-        );
+        LeadNotifier::enviar($datos, $leadId, $tipo);
 
+        if ($vista === 'comprador') {
+            $this->redirigir('/soy-comprador?registro=1#registro-comprador');
+        }
         Session::flash('ok', 'Recibimos tu solicitud. Un especialista te contactará en menos de 24 horas hábiles.');
         $this->redirigir('/gracias?tipo=' . $tipo);
     }

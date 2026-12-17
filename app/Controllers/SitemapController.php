@@ -17,6 +17,10 @@ final class SitemapController extends Controller
             '/materiales'       => '0.9',
             '/industrias'       => '0.8',
             '/proveedores'      => '0.8',
+            '/anuncios'         => '0.9',
+            '/zonas'            => '0.8',
+            '/anunciate'        => '0.7',
+            '/apoyar'           => '0.4',
             '/calculadoras'     => '0.9',
             '/como-funciona'    => '0.6',
             '/nosotros'         => '0.6',
@@ -37,6 +41,12 @@ final class SitemapController extends Controller
         }
         foreach (Database::fetchAll('SELECT slug FROM suppliers WHERE activo = 1') as $s) {
             $urls[] = ['loc' => url('/proveedores/' . $s['slug']), 'prioridad' => '0.6', 'fecha' => date('Y-m-d')];
+        }
+        foreach (Database::fetchAll("SELECT slug, actualizado_en FROM advertisements WHERE estado = 'publicado' AND (expira_en IS NULL OR expira_en > NOW())") as $a) {
+            $urls[] = ['loc' => url('/anuncios/' . $a['slug']), 'prioridad' => '0.7', 'fecha' => substr((string) $a['actualizado_en'], 0, 10)];
+        }
+        foreach (array_keys(zonas_geograficas()) as $slugZona) {
+            $urls[] = ['loc' => url('/zonas/' . $slugZona), 'prioridad' => '0.6', 'fecha' => date('Y-m-d')];
         }
         foreach (calculadoras_disponibles() as $calc) {
             $urls[] = ['loc' => url('/calculadoras/' . $calc->slug()), 'prioridad' => '0.7', 'fecha' => date('Y-m-d')];

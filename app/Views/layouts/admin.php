@@ -9,6 +9,9 @@ $nav = [
     ['/admin/categorias', 'layers', 'Categorías'],
     ['/admin/industrias', 'factory', 'Industrias'],
     ['/admin/proveedores', 'users', 'Proveedores'],
+    ['/admin/anuncios', 'megaphone', 'Anuncios'],
+    ['/admin/planes', 'tag', 'Planes'],
+    ['/admin/planes/suscripciones', 'credit-card', 'Suscripciones'],
     ['/admin/leads', 'mail', 'Leads'],
     ['/admin/calculadoras', 'calculator', 'Calculadoras'],
 ];

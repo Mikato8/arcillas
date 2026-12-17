@@ -7,7 +7,7 @@ use App\Core\Database;
 
 final class Lead
 {
-    public const TIPOS = ['cotizacion', 'muestra', 'contacto', 'proveedor'];
+    public const TIPOS = ['cotizacion', 'muestra', 'contacto', 'proveedor', 'anuncio'];
 
     /**
      * Inserta un lead y sus ítems de muestra.
@@ -27,6 +27,8 @@ final class Lead
             'whatsapp'         => self::nullable($datos['whatsapp'] ?? null),
             'material_id'      => isset($datos['material_id']) && (int) $datos['material_id'] > 0 ? (int) $datos['material_id'] : null,
             'material_texto'   => self::nullable($datos['material_texto'] ?? null),
+            'advertisement_id' => isset($datos['advertisement_id']) && (int) $datos['advertisement_id'] > 0 ? (int) $datos['advertisement_id'] : null,
+            'supplier_id'      => isset($datos['supplier_id']) && (int) $datos['supplier_id'] > 0 ? (int) $datos['supplier_id'] : null,
             'volumen'          => self::nullable($datos['volumen'] ?? null),
             'unidad'           => self::nullable($datos['unidad'] ?? null),
             'destino'          => self::nullable($datos['destino'] ?? null),
@@ -128,6 +130,10 @@ final class Lead
         // Longitud mínima del mensaje cuando aplica, para frenar spam trivial.
         if (isset($datos['mensaje']) && trim((string) $datos['mensaje']) !== '' && mb_strlen(trim((string) $datos['mensaje'])) < 10) {
             $errores['mensaje'] = 'Amplía un poco tu mensaje (mínimo 10 caracteres).';
+        }
+
+        if ($tipo === 'anuncio' && trim((string) ($datos['mensaje'] ?? '')) === '') {
+            $errores['mensaje'] = 'Escribe un mensaje para el proveedor.';
         }
 
         return $errores;

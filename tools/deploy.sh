@@ -67,7 +67,7 @@ done
 
 echo "▶ RSYNC public/ → public_html/"
 rsync -az --delete --human-readable \
-  --exclude '.DS_Store' --exclude '.tmp*' --exclude '.env*' \
+  --exclude '.DS_Store' --exclude '.tmp*' --exclude '.env*' --exclude 'uploads/' \
   -e "$RSYNC_SSH" public/ "$REMOTE/"
 
 echo "▶ RSYNC código de aplicación"
@@ -75,8 +75,14 @@ for dir in app config database tools docs; do
   [ -d "$dir" ] || continue
   rsync -az --delete --human-readable \
     --exclude '.DS_Store' --exclude '.tmp*' \
+    --exclude '.venv' --exclude '__pycache__' --exclude '.cache' \
     -e "$RSYNC_SSH" "$dir/" "$REMOTE/$dir/"
 done
+echo "▶ RSYNC recursos del catálogo"
+rsync -az --delete --human-readable \
+  --exclude '.DS_Store' --exclude 'scraped' \
+  -e "$RSYNC_SSH" resources/ "$REMOTE/resources/"
+
 rsync -az --human-readable -e "$RSYNC_SSH" database/schema.sql README.md "$REMOTE/" 2>/dev/null || true
 
 echo "▶ Subiendo .env de producción (600)"

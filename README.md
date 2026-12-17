@@ -6,13 +6,15 @@ concentrados no ferrosos en México.
 
 La arquitectura del directorio replica el modelo de **UL Prospector** (industria →
 categoría → ficha de material con datos técnicos → proveedor → comparación → solicitud
-de muestra/cotización), adaptado a un broker mexicano y con una capa diferencial:
-**8 calculadoras técnicas públicas** de formulación, proceso y comercio.
+de muestra/cotización), adaptado a un broker mexicano y con dos capas diferenciales:
+**8 calculadoras técnicas públicas** de formulación, proceso y comercio y un
+**marketplace de anuncios mina → comprador** con autoservicio, **publicación gratuita
+durante el lanzamiento** y moderación.
 
 | | |
 |---|---|
-| **Producción** | <https://arcillas.mx> (DNS ya apunta; SSL de Hostinger puede tardar unos minutos) |
-| **Dominio** | `arcillas.mx` (registrado; DNS y SSL en propagación) |
+| **Producción** | <https://arcillas.mx> (DNS y SSL activos) |
+| **Dominio** | `arcillas.mx` |
 | **Panel** | `/admin/login` |
 | **Admin demo** | `admin@arcillas.mx` · `ArcillasAdmin2026$` — **cambiar antes de operar** |
 | **Código** | <https://github.com/Mikato8/arcillas> |
@@ -46,6 +48,30 @@ de muestra/cotización), adaptado a un broker mexicano y con una capa diferencia
 |---|---|
 | ![Ficha móvil](docs/capturas/53-prod-mobile-ficha.png) | ![Admin móvil](docs/capturas/54-prod-mobile-admin.png) |
 
+| Marketplace · anuncios | Anúnciate · gratis en lanzamiento |
+|---|---|
+| ![Anuncios](docs/capturas/61-anuncios.png) | ![Anúnciate](docs/capturas/63-anunciate.png) |
+
+| Ficha de anuncio | Portal de proveedores (registro, móvil) |
+|---|---|
+| ![Detalle de anuncio](docs/capturas/62-anuncio-detalle.png) | ![Portal](docs/capturas/64-portal-registro.png) |
+
+| Zonas geográficas | Anuncios en una zona |
+|---|---|
+| ![Zonas](docs/capturas/66-zonas.png) | ![Zona Noroeste](docs/capturas/67-zona-noroeste.png) |
+
+| Directorio de proveedores · registro | Registro en móvil |
+|---|---|
+| ![Registro de proveedores](docs/capturas/70-proveedores-registro.png) | ![Registro móvil](docs/capturas/71-proveedores-registro-movil.png) |
+
+| Producción · registro en /proveedores | Producción · zonas geográficas |
+|---|---|
+| ![Producción proveedores](docs/capturas/72-produccion-proveedores.png) | ![Producción zonas](docs/capturas/73-produccion-zonas.png) |
+
+| Producción · registro en /industrias | Producción · /soy-comprador |
+|---|---|
+| ![Producción industrias](docs/capturas/78-produccion-industrias.png) | ![Producción comprador](docs/capturas/79-produccion-soy-comprador.png) |
+
 ---
 
 ## Qué incluye
@@ -67,8 +93,27 @@ de muestra/cotización), adaptado a un broker mexicano y con una capa diferencia
 - **Ficha imprimible** (`/materiales/{slug}/ficha-tecnica`) lista para PDF.
 - **Comparador** (`/comparar?ids=a,b,c`) de hasta 4 materiales con tabla lado a lado.
 - **Industrias** (`/industrias`) y **proveedores** (`/proveedores`) con perfiles.
+- **Registro de proveedores en el directorio**: el mismo formulario de
+  [`/soy-proveedor`] se muestra dentro de `/proveedores` (con errores en la misma
+  página, confirmación y lead marcado con fuente `directorio:proveedores`).
+- **Registro de comprador embebido**: formulario de requerimiento dentro de
+  `/industrias` (con selector de industria y preselección desde
+  `/industrias?industria=…`) y confirmación en la misma página en `/soy-comprador`.
+  Los leads quedan con fuente `industrias:<slug>` o `comprador:<slug>`.
 - **Calculadoras** (`/calculadoras`): 8 herramientas gratuitas, sin registro, con
   explicación de fórmulas y advertencias metodológicas.
+- **Marketplace de anuncios** (`/anuncios`): ofertas de minas/proveedores y
+  requerimientos, con buscador facetado (tipo, categoría, zona, ubicación, orden),
+  ficha con formulario de contacto, destacados y relacionados.
+- **Zonas geográficas** (`/zonas`): los 32 estados agrupados en 6 regiones con
+  imagen, materiales y conteo de anuncios; filtro por zona y arte regional de
+  respaldo cuando el anuncio no tiene foto.
+- **Publicar fácil** (`/publicar`): registro directo y asistente de 3 pasos con
+  vista previa, estado en select, resumen autogenerado y foto opcional.
+- **Portal de proveedores** (`/proveedor`): registro y login propios, panel con
+  plan y uso, CRUD de anuncios, perfil público, plan gratuito de lanzamiento y contacto
+  directo desde cada anuncio. La página `/apoyar` explica aportaciones voluntarias y
+  patrocinios. Ver [`docs/marketplace-anuncios.md`](docs/marketplace-anuncios.md).
 - **Captación de leads**: contacto, soy comprador (requerimiento), soy proveedor
   (oferta), solicitud de cotización y solicitud múltiple de muestras.
 - **Legal**: aviso de privacidad LFPDPPP base y términos y condiciones (con nota de
@@ -104,6 +149,10 @@ Motor en `app/Services/Calculators/`, con contrato propio, validación declarati
   categorías, imágenes y SEO por ficha.
 - Bandeja de leads con filtros por tipo/estado/fecha, cambio de estado, notas internas
   y exportación CSV.
+- **Marketplace**: moderación de anuncios (publicar, rechazar con motivo, pausar,
+  destacar), planes de publicación y confirmación de pagos fuera de línea con
+  activación de suscripciones. En modo lanzamiento (`marketplace_gratis = 1`) solo
+  está activo el plan gratuito y los planes de pago quedan inactivos.
 - Configuración del sitio (identidad, contacto, portada, comercial) y gestión de
   usuarios.
 - `noindex` para todo el panel y bitácora de acciones en la tabla `logs`.
@@ -126,31 +175,42 @@ arcillas/
 │   ├── Models/               # Material, Categoría, Industria, Proveedor, Lead
 │   ├── Services/             # Mailer + Calculators/ (motor de cálculo)
 │   └── Views/                # layouts, parciales, páginas, admin
-├── config/routes.php         # mapa de rutas
+├── config/
+│   ├── zonas.php            # agrupación editorial de estados en 6 zonas
+│   └── routes.php           # mapa de rutas
 ├── database/
-│   ├── schema.sql            # 17 tablas, índices y FKs
+│   ├── schema.sql            # 21 tablas, índices y FKs
+│   ├── migrations/           # migraciones incrementales (schema_migrations)
 │   ├── seed.php              # seeder idempotente (--dry-run / --force)
 │   └── seed.sql              # catálogo portable generado
 ├── docs/
-│   ├── investigacion/        # UL Prospector, 19 repos de calculadoras, fórmulas
+│   ├── investigacion/        # UL Prospector, repos de calculadoras, scraping
 │   ├── calculadoras/         # contrato, fórmulas y fuentes
 │   ├── capturas/             # evidencia visual
+│   ├── marketplace-anuncios.md
 │   ├── despliegue-hostinger.md
 │   └── seguridad.md
 ├── public/                   # docroot: index.php, .htaccess, assets, uploads
-├── resources/data/           # catalogo.json (fuente canónica del catálogo demo)
+├── resources/data/           # catalogo.json y scraped/ (JSON de fuentes)
 ├── storage/                  # logs, caché de rate limit, uploads privados
-├── tests/calculators.php     # runner de pruebas del motor
-├── tools/                    # migrate, deploy, router de desarrollo, seed SQL
+├── tests/
+│   ├── calculators.php       # runner de pruebas del motor de cálculo
+│   └── marketplace.php       # pruebas de integración del marketplace
+├── tools/
+│   ├── scraper/              # Scrapling: UL Prospector + CAMIMEX (venv aparte)
+│   ├── importar_scraped.php  # importa empresas scrapeadas como perfiles inactivos
+│   └── migrate, deploy, router de desarrollo, seed SQL
 └── .env.example
 ```
 
-### Base de datos (17 tablas)
+### Base de datos (21 tablas + `schema_migrations`)
 
 `users`, `settings`, `industries`, `categories`, `materials`, `material_properties`
 (EAV de fichas técnicas), `material_industries`, `material_suppliers`, `suppliers`,
-`material_docs`, `leads`, `lead_items`, `logs`, `calculator_runs`, `search_logs`.
-Esquema completo e índices en [`database/schema.sql`](database/schema.sql).
+`material_docs`, `supplier_accounts`, `ad_plans`, `ad_subscriptions`,
+`advertisements`, `leads`, `lead_items`, `logs`, `calculator_runs`, `search_logs`.
+Esquema completo e índices en [`database/schema.sql`](database/schema.sql); las
+instalaciones existentes aplican los cambios con `php tools/migrate.php`.
 
 ---
 
@@ -173,6 +233,9 @@ php tools/migrate.php --status     # tablas y conteos
 php tools/migrate.php --fresh --seed  # BORRA y recrea (solo desarrollo)
 php database/seed.php --force      # re-siembra sin tocar leads/usuarios
 php tests/calculators.php          # 321 asserts del motor de cálculo
+php tests/marketplace.php          # 58 asserts de integración del marketplace
+php tests/proveedores.php          # 22 asserts del registro de proveedores
+php tests/compradores.php          # 21 asserts del registro de comprador
 php -l app/Controllers/HomeController.php
 ```
 
@@ -201,8 +264,12 @@ Checklist de seguridad y resultados de pruebas: [`docs/seguridad.md`](docs/segur
    [`docs/datos-fuentes.md`](docs/datos-fuentes.md)).
 3. **Revisión legal** del aviso de privacidad y términos (marcadores entre corchetes).
 4. Respaldos automáticos de la base y del directorio `public/uploads`.
-5. Opcional: endurecer DMARC de `p=none` a `p=quarantine` cuando la operación esté estable.
-6. Opcional: 2FA para el panel administrativo.
+5. **Marketplace**: sustituir anuncios demo (`es_demo = 1`), verificar los
+   perfiles importados de CAMIMEX (quedan inactivos). Durante el lanzamiento todo es
+   gratuito (`marketplace_gratis = 1`); cuando se quiera activar el cobro, desactivar
+   el modo gratuito en Configuración → Comercial y revisar los planes en `/admin/planes`.
+6. Opcional: endurecer DMARC de `p=none` a `p=quarantine` cuando la operación esté estable.
+7. Opcional: 2FA para el panel administrativo.
 
 ---
 
@@ -216,6 +283,9 @@ minerales no ferrosos y de replicar la arquitectura de UL Prospector:
   aplicación), anatomía de ficha de producto, proveedores, registro, mapa de rutas
   replicado y decisiones de UX/SEO. ULP bloquea el entorno (403) y prohíbe bots de IA;
   el análisis se hizo con snapshots de Wayback y solo se replicó estructura, no contenido.
+- [`docs/investigacion/scraping-fuentes-mineras.md`](docs/investigacion/scraping-fuentes-mineras.md)
+  — fuentes, robots.txt, evidencia de acceso, esquemas JSON, comandos y
+  consideraciones legales del scraping con Scrapling (UL Prospector + CAMIMEX).
 - [`docs/investigacion/repositorios-calculadoras.md`](docs/investigacion/repositorios-calculadoras.md)
   — **19 repositorios reales verificados** (HTTP 200, API de GitHub, clonado e
   inspección de código): openglaze (MIT), MetalurgIA (MIT), GlazeHub, cone6-umf-pro,

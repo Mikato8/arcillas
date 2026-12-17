@@ -5,6 +5,7 @@ $links = [
     ['/materiales', 'Materiales'],
     ['/industrias', 'Industrias'],
     ['/proveedores', 'Proveedores'],
+    ['/anuncios', 'Anuncios'],
     ['/calculadoras', 'Calculadoras'],
     ['/como-funciona', 'Cómo funciona'],
     ['/nosotros', 'Nosotros'],
@@ -20,6 +21,8 @@ $links = [
       <a href="tel:<?= e(preg_replace('/\s+/', '', (string) setting('empresa_telefono', ''))) ?>"><?= icon('phone') ?><?= e(setting('empresa_telefono', '+52 55 0000 0000')) ?></a>
       <a href="<?= e(whatsapp_url('Hola, quiero cotizar un mineral.')) ?>" target="_blank" rel="noopener"><?= icon('whatsapp') ?>WhatsApp</a>
       <a href="<?= url('/contacto') ?>"><?= icon('mail') ?>Contacto</a>
+      <a href="<?= url('/zonas') ?>"><?= icon('map') ?>Zonas</a>
+      <a href="<?= url('/proveedor/login') ?>"><?= icon('users') ?>Portal proveedores</a>
     </div>
   </div>
 </div>
@@ -40,6 +43,7 @@ $links = [
     <div class="header-acciones">
       <button class="header-buscar-movil" type="button" data-abrir-busqueda aria-label="Buscar minerales" aria-controls="nav-movil"><?= icon('search') ?></button>
       <a class="boton boton--fantasma boton--sm header-buscar-escritorio" href="<?= url('/materiales') ?>"><?= icon('search') ?><span class="oculto-movil">Buscar</span></a>
+      <a class="boton boton--fantasma boton--sm" href="<?= url('/anunciate') ?>"><?= icon('megaphone') ?><span class="oculto-movil">Publica</span></a>
       <a class="boton boton--primario boton--sm header-cta" href="<?= url('/soy-comprador') ?>"><?= icon('file-text') ?> Cotizar</a>
       <button class="boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-movil" data-menu-toggle>
         <span class="icono-menu"><?= icon('menu') ?></span>
@@ -58,7 +62,10 @@ $links = [
     <?php foreach ($links as [$href, $label]): ?>
       <a href="<?= url($href) ?>" data-menu-link><?= e($label) ?></a>
     <?php endforeach; ?>
+    <a href="<?= url('/zonas') ?>" data-menu-link>Zonas geográficas</a>
     <a href="<?= url('/soy-proveedor') ?>" data-menu-link>Soy proveedor</a>
+    <a href="<?= url('/publicar') ?>" data-menu-link>Publicar gratis</a>
+    <a href="<?= url('/proveedor/login') ?>" data-menu-link>Portal de proveedores</a>
     <div class="nav-movil__pie">
       <a class="boton boton--primario" href="<?= url('/soy-comprador') ?>"><?= icon('file-text') ?> Solicitar cotización</a>
       <a class="boton boton--contorno" href="<?= e(whatsapp_url('Hola, quiero información sobre minerales.')) ?>" target="_blank" rel="noopener"><?= icon('whatsapp') ?> WhatsApp</a>

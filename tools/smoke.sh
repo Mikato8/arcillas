@@ -38,6 +38,7 @@ check_status() {
 echo "▶ Smoke test: $BASE"
 echo "  Rutas públicas"
 for ruta in / /materiales /materiales/caolin-ceramico-grado-1 /industrias /proveedores \
+            /anuncios /zonas /zonas/noroeste /anunciate /proveedor/login /proveedor/registro \
             /calculadoras /calculadoras/umf-esmalte /comparar /como-funciona /nosotros \
             /contacto /soy-comprador /soy-proveedor /aviso-de-privacidad /terminos \
             /sitemap.xml /admin/login; do
@@ -47,14 +48,21 @@ done
 echo "  Búsqueda y filtros"
 check_status "/materiales?q=caolin" 200
 check_status "/materiales?al2o3_min=35" 200
+check_status "/anuncios?zona=noroeste" 200
 check_status "/materiales?categoria=bentonita" 200
 check_status "/materiales?q=xyzabc" 200
 
 echo "  Errores y protecciones"
 check_status /no-existe 404
 check_status /calculadoras/no-existe 404
+# En producción .htaccess responde 403; con el servidor embebido, 404. Nunca 200.
 for ruta in /app/bootstrap.php /.env /database/seed.sql /tools/migrate.php /config/routes.php; do
-  check_status "$ruta" 403
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 25 "$BASE$ruta" || echo "000")
+  if [ "$code" = "403" ] || [ "$code" = "404" ]; then
+    ok "$ruta" "$code"
+  else
+    fail "$ruta" "esperado 403/404, obtenido $code"
+  fi
 done
 
 echo "  Contenido"
@@ -63,6 +71,48 @@ if grep -q 'tarjeta-material' "$TMP/catalogo.html"; then
   ok "catálogo renderiza tarjetas" "ok"
 else
   fail "catálogo renderiza tarjetas" "sin tarjetas"
+fi
+
+curl -s --max-time 25 "$BASE/anuncios" -o "$TMP/anuncios.html" || true
+if grep -q 'anuncio-card' "$TMP/anuncios.html"; then
+  ok "marketplace renderiza anuncios" "ok"
+else
+  fail "marketplace renderiza anuncios" "sin tarjetas de anuncio (¿falta sembrar planes/anuncios?)"
+fi
+
+curl -s --max-time 25 "$BASE/proveedores" -o "$TMP/proveedores.html" || true
+if grep -q 'form-registro-proveedor' "$TMP/proveedores.html"; then
+  ok "directorio de proveedores con registro" "ok"
+else
+  fail "directorio de proveedores con registro" "sin formulario de registro"
+fi
+
+curl -s --max-time 25 "$BASE/industrias" -o "$TMP/industrias.html" || true
+if grep -q 'form-registro-comprador' "$TMP/industrias.html"; then
+  ok "industrias con registro de comprador" "ok"
+else
+  fail "industrias con registro de comprador" "sin formulario de comprador"
+fi
+
+curl -s --max-time 25 "$BASE/soy-comprador" -o "$TMP/soy-comprador.html" || true
+if grep -q 'form-soy-comprador' "$TMP/soy-comprador.html"; then
+  ok "soy-comprador con registro" "ok"
+else
+  fail "soy-comprador con registro" "sin formulario de comprador"
+fi
+
+curl -s --max-time 25 "$BASE/zonas" -o "$TMP/zonas.html" || true
+if grep -q 'zona-card' "$TMP/zonas.html"; then
+  ok "zonas geográficas renderizan tarjetas" "ok"
+else
+  fail "zonas geográficas renderizan tarjetas" "sin tarjetas de zona"
+fi
+
+code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 25 "$BASE/publicar" || echo "000")
+if [ "$code" = "301" ] || [ "$code" = "302" ]; then
+  ok "/publicar redirige a registro" "$code"
+else
+  fail "/publicar redirige a registro" "esperado 301/302, obtenido $code"
 fi
 
 URLS=$(curl -s --max-time 25 "$BASE/sitemap.xml" | grep -c '<url>' || true)

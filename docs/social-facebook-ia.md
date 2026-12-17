@@ -1,5 +1,12 @@
 # Integración de IA con Facebook para Arcillas MX
 
+> **Nota (17 dic 2026):** el enlace `facebook.com/share/1D3kNw2osy` resuelve al
+> **perfil personal** de Armando García, no a una Page. Los perfiles personales no se
+> pueden automatizar mediante la API de Meta; la integración de IA debe hacerse sobre
+> la Page pública **“Arcillas y minerales no ferrosos”** (`61596741170224`). Para operar
+> la Page se requiere acceso admin y, para publicación automática, el flujo de app +
+> permisos + token de usuario del sistema descrito en este documento.
+
 > **Cuenta identificada:** Page pública **“Arcillas y minerales no ferrosos”**, ID
 > `61596741170224` (`facebook.com/profile.php?id=61596741170224`). El enlace es una
 > **Página de Facebook** (no un perfil personal), por lo que sí se puede automatizar con

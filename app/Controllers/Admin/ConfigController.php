@@ -39,6 +39,7 @@ final class ConfigController extends AdminController
             'iva_pct'         => ['IVA (%)', 'numero'],
             'respuesta_horas' => ['Tiempo de respuesta (horas hábiles)', 'texto'],
             'mail_to'         => ['Correo que recibe leads', 'email'],
+            'marketplace_gratis' => ['Marketplace gratuito (lanzamiento)', 'booleano'],
         ],
     ];
 
@@ -55,13 +56,20 @@ final class ConfigController extends AdminController
     public function guardar(): void
     {
         $permitidas = [];
+        $tipos = [];
         foreach (self::GRUPOS as $campos) {
-            foreach ($campos as $clave => $_) {
+            foreach ($campos as $clave => $meta) {
                 $permitidas[] = $clave;
+                $tipos[$clave] = $meta[1] ?? 'texto';
             }
         }
         $guardadas = 0;
         foreach ($permitidas as $clave) {
+            if (($tipos[$clave] ?? 'texto') === 'booleano') {
+                Settings::set($clave, !empty($_POST[$clave]) ? '1' : '0', 'general');
+                $guardadas++;
+                continue;
+            }
             if (!array_key_exists($clave, $_POST)) {
                 continue;
             }
