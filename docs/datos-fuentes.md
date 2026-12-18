@@ -14,6 +14,7 @@
 - **Grados alimentarios, cosméticos y farmacéuticos:** el catálogo no declara cumplimiento de COFEPRIS, FDA, FCC ni farmacopeas. Cualquier uso regulado requiere proveedor calificado, análisis de metales pesados y microbiología, y registro sanitario propio.
 - **Nada de lo aquí escrito afirma** que una empresa real suministre, produzca o certifique un material. Los nombres de proveedores son inventados para el prototipo.
 - **Imágenes de anuncios (desde dic 2026):** las 10 fotografías de los anuncios de demostración son **ilustrativas y generadas con IA** (Nano Banana · Gemini) para dar contexto visual; no son fotos de productos reales de ningún proveedor. La interfaz las marca como “Imagen ilustrativa”. Sustituirlas por fotografías reales del proveedor antes de publicar anuncios comerciales.
+- **Imágenes de materiales (desde dic 2026):** las fotos de las 12 familias de materiales del directorio son también **ilustrativas y generadas con IA** (Nano Banana · Gemini); las tarjetas llevan “Imagen ilustrativa” y la ficha “Imagen ilustrativa generada con IA”. No representan el material de un proveedor específico; sustituirlas por fotografías reales cuando estén disponibles.
 
 ---
 

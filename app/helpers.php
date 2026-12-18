@@ -249,14 +249,52 @@ if (!function_exists('prop_valor')) {
 }
 
 if (!function_exists('material_imagen')) {
-    /** Imagen del material o arte generado de respaldo. */
+    /** Imagen del material: foto propia, foto ilustrativa por familia o arte SVG de respaldo. */
     function material_imagen(?array $material): string
     {
         if (!empty($material['imagen'])) {
             return url('/uploads/' . ltrim((string) $material['imagen'], '/'));
         }
         $slug = (string) ($material['categoria_slug'] ?? $material['slug'] ?? 'mineral');
+        $foto = material_foto($slug);
+        if ($foto !== null) {
+            return url('/assets/img/materiales/' . $foto . '.jpg');
+        }
         return url('/assets/img/minerales/' . material_arte($slug) . '.svg');
+    }
+}
+
+if (!function_exists('material_foto')) {
+    /** Foto ilustrativa por familia de material (generada con IA en dic 2026). */
+    function material_foto(string $slug): ?string
+    {
+        static $fotos = [
+            'caolin'                => 'caolin',
+            'arcillas-plasticas'    => 'arcillas-plasticas',
+            'bentonita'             => 'bentonita',
+            'arcilla-refractaria'   => 'arcilla-refractaria',
+            'silice'                => 'silice',
+            'feldespatos'           => 'feldespatos',
+            'talco-pirofilita'      => 'talco-pirofilita',
+            'carbonatos'            => 'carbonatos',
+            'sulfatos'              => 'sulfatos',
+            'zeolitas'              => 'zeolitas',
+            'minerales-no-ferrosos' => 'minerales-no-ferrosos',
+            'cargas-minerales'      => 'cargas-minerales',
+        ];
+        return $fotos[$slug] ?? null;
+    }
+}
+
+if (!function_exists('material_imagen_es_ilustrativa')) {
+    /** Indica si la imagen mostrada es una foto ilustrativa generada con IA. */
+    function material_imagen_es_ilustrativa(?array $material): bool
+    {
+        if (!empty($material['imagen'])) {
+            return false;
+        }
+        $slug = (string) ($material['categoria_slug'] ?? $material['slug'] ?? '');
+        return material_foto($slug) !== null;
     }
 }
 

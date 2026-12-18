@@ -16,6 +16,7 @@ foreach ($claves as $prop) {
 <article class="tarjeta tarjeta--enlace tarjeta-material">
   <a class="tarjeta-material__media" href="<?= e($urlMaterial) ?>" tabindex="-1" aria-hidden="true">
     <img src="<?= e(material_imagen($material)) ?>" alt="" loading="lazy" width="640" height="400">
+    <?php if (material_imagen_es_ilustrativa($material)): ?><span class="tarjeta-material__ilustrativa">Imagen ilustrativa</span><?php endif; ?>
     <span class="tarjeta-material__etiqueta">
       <span class="tarjeta-material__categoria"><?= e($material['categoria_nombre'] ?? '') ?></span>
       <?php if (!empty($material['destacado'])): ?><span class="tarjeta-material__destacado">Destacado</span><?php endif; ?>

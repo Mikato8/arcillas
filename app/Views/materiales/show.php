@@ -36,9 +36,9 @@ $urlBase = url('/materiales/' . $material['slug']);
     </div>
     <div>
       <div class="ficha-hero__imagen">
-        <img src="<?= e(material_imagen($material)) ?>" alt="Textura ilustrativa de <?= e($material['nombre']) ?>" width="800" height="600">
+        <img src="<?= e(material_imagen($material)) ?>" alt="Imagen ilustrativa de <?= e($material['nombre']) ?>" width="800" height="600">
       </div>
-      <p class="ficha-hero__imagen-pie">Imagen ilustrativa de familia mineral · ficha técnica verificable</p>
+      <p class="ficha-hero__imagen-pie"><?= material_imagen_es_ilustrativa($material) ? 'Imagen ilustrativa generada con IA' : 'Imagen ilustrativa de familia mineral' ?> · ficha técnica verificable</p>
     </div>
   </div>
 </section>
