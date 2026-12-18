@@ -39,6 +39,7 @@ $enviado = !empty($_GET['enviado']);
 
           <div class="anuncio-detalle__imagen">
             <img src="<?= e(anuncio_imagen($anuncio)) ?>" alt="<?= e($anuncio['titulo']) ?>" width="1200" height="600">
+            <?php if (anuncio_imagen_es_ilustrativa($anuncio)): ?><span class="anuncio-detalle__ilustrativa">Imagen ilustrativa generada con IA</span><?php endif; ?>
           </div>
 
           <div class="anuncio-detalle__cuerpo">

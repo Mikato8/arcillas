@@ -12,6 +12,7 @@ $zonaAnuncio = zona_de_anuncio($anuncio);
 <article class="tarjeta anuncio-card">
   <a class="anuncio-card__media" href="<?= e($urlAnuncio) ?>" tabindex="-1" aria-hidden="true">
     <img src="<?= e(anuncio_imagen($anuncio)) ?>" alt="" loading="lazy" width="640" height="400">
+    <?php if (anuncio_imagen_es_ilustrativa($anuncio)): ?><span class="anuncio-card__ilustrativa">Imagen ilustrativa</span><?php endif; ?>
     <span class="anuncio-card__etiquetas">
       <?= badge_anuncio_tipo((string) $anuncio['tipo']) ?>
       <?php if (!empty($anuncio['destacado'])): ?><span class="badge badge--destacado"><?= icon('star') ?> Destacado</span><?php endif; ?>

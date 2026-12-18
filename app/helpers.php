@@ -490,6 +490,18 @@ if (!function_exists('anuncio_imagen')) {
     }
 }
 
+if (!function_exists('anuncio_imagen_es_ilustrativa')) {
+    /**
+     * Las fotos de demostración del catálogo de anuncios son ilustrativas (generadas con IA).
+     * Se marcan en la interfaz para no presentarlas como fotos del producto real.
+     */
+    function anuncio_imagen_es_ilustrativa(array $anuncio): bool
+    {
+        $imagen = trim((string) ($anuncio['imagen'] ?? ''));
+        return $imagen !== '' && str_contains($imagen, '/assets/img/anuncios/');
+    }
+}
+
 if (!function_exists('plan_precio_label')) {
     /** Precio del plan en una línea: "Gratis" o "$ 1,299 MXN / 90 días". */
     function plan_precio_label(array $plan): string
